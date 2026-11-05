@@ -23,6 +23,9 @@ interface RawTransaction {
   toAccount: RawAccountSummary | null
   recurringExpenseId: string | null
   loanId: string | null
+  /** Missing on a backend without installment plans. */
+  installmentPlanId?: string | null
+  installmentNumber?: number | null
   transactionDate: string
   periodId: string | null
   createdAt: string
@@ -45,6 +48,8 @@ function toTransaction(raw: RawTransaction): Transaction {
     toAccount: raw.toAccount,
     recurringExpenseId: raw.recurringExpenseId,
     loanId: raw.loanId,
+    installmentPlanId: raw.installmentPlanId ?? null,
+    installmentNumber: raw.installmentNumber ?? null,
     periodId: raw.periodId,
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,

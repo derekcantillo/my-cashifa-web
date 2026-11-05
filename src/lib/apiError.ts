@@ -19,8 +19,9 @@ export function apiErrorStatus(error: unknown): number | undefined {
 
 /**
  * The backend's messages are English-only and meant for developers, so the UI maps the
- * status instead: 409 is a loan movement (managed from Préstamos), 400 a validation
- * error, 404 something deleted meanwhile.
+ * status instead: 409 is a movement a loan or an installment plan owns (managed from
+ * Préstamos or from the plan), 400 a validation error, 404 something deleted meanwhile.
+ * Each flow replaces the kinds its endpoint means differently.
  */
 export function apiErrorKind(error: unknown): ApiErrorKind {
   switch (apiErrorStatus(error)) {

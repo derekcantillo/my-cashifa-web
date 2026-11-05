@@ -76,7 +76,7 @@
     }
   },
   "apiErrors": {
-    "conflict": "Este movimiento es de un préstamo: se gestiona desde Préstamos.",
+    "conflict": "Este movimiento lo maneja un préstamo o un plan de cuotas: cámbialo desde Préstamos o desde el plan, en Ajustes → Mis productos.",
     "validation": "Revisa los datos: así no se pueden guardar.",
     "notFound": "Ya no existe: puede que se haya eliminado. Recarga para ver lo último.",
     "unknown": "Algo salió mal. Inténtalo de nuevo."

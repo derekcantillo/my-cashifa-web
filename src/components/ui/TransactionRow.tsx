@@ -1,10 +1,11 @@
-import { ArrowLeftRight } from 'lucide-react'
+import { ArrowLeftRight, CreditCard } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { useFormatters } from '@/hooks'
 import { cn } from '@/lib/cn'
 import { CATEGORY_META } from '@/lib/categoryMeta'
 import { formatTime, hasClockTime } from '@/lib/format'
+import { isFinancedPurchase } from '@/lib/installments'
 import { getTransactionDirection } from '@/lib/transactionDirection'
 import { isCardPayment, isTransfer, transferRoute } from '@/lib/transfers'
 import type { Transaction } from '@/types'
@@ -30,7 +31,8 @@ const ROW = 'flex min-h-14 items-center gap-3.5 py-2'
  * Renders the contents of an `<li>`: plain category icon (no colored chip), title,
  * "Category · relative date" and the signed amount. Separators come from the list
  * (`divide-y divide-line`), so there's none after the last row. A transfer has no
- * category: it shows "Origin → Destination", a neutral amount and no sign.
+ * category: it shows "Origin → Destination", a neutral amount and no sign. A purchase in
+ * installments is card debt, not spending: "Compra a cuotas · Card", neutral, no sign.
  */
 export function TransactionRow({
   transaction,
@@ -42,16 +44,19 @@ export function TransactionRow({
   const { t } = useTranslation(['categories', 'transactions'])
   const { locale, money, relativeDay } = useFormatters()
   const transfer = isTransfer(transaction)
+  const financed = isFinancedPurchase(transaction)
   const meta = CATEGORY_META[transaction.category]
-  const Icon = transfer ? ArrowLeftRight : meta.icon
-  // What names the movement when it has no note: its category, or the kind of transfer.
+  const Icon = transfer ? ArrowLeftRight : financed ? CreditCard : meta.icon
+  // What names the movement when it has no note: its category, or its kind.
   const label = transfer
     ? t(
         isCardPayment(transaction)
           ? 'transactions:transfer.cardPayment'
           : 'transactions:transfer.label',
       )
-    : t(meta.translationKey)
+    : financed
+      ? t('transactions:financed.label')
+      : t(meta.translationKey)
   const direction = getTransactionDirection(transaction.type)
   const secondary = [
     transfer
@@ -59,6 +64,7 @@ export function TransactionRow({
       : transaction.description
         ? label
         : null,
+    financed ? transaction.account?.name : null,
     showDate ? relativeDay(transaction.transactionDate) : null,
     showTime && hasClockTime(transaction.transactionDate)
       ? formatTime(transaction.transactionDate, locale)
@@ -87,7 +93,7 @@ export function TransactionRow({
           direction === 'moved' && 'text-ink',
         )}
       >
-        {transfer ? '' : direction === 'in' ? '+' : '−'}
+        {transfer || financed ? '' : direction === 'in' ? '+' : '−'}
         {money(transaction.amount)}
       </span>
     </>

@@ -10,9 +10,16 @@ describe('loan movements in Gastos', () => {
     expect(isLoanMovement({ type: 'LOAN_REPAYMENT' })).toBe(true)
   })
 
-  it('every other type keeps edit and delete', () => {
+  it('no other type is a loan movement', () => {
     const others = TRANSACTION_TYPES.filter(t => t !== 'LOAN_GIVEN' && t !== 'LOAN_REPAYMENT')
-    expect(others).toEqual(['EXPENSE', 'INCOME', 'SAVING', 'DEBT_PAYMENT', 'TRANSFER'])
+    expect(others).toEqual([
+      'EXPENSE',
+      'INCOME',
+      'SAVING',
+      'DEBT_PAYMENT',
+      'TRANSFER',
+      'FINANCED_PURCHASE',
+    ])
     for (const type of others) expect(isLoanMovement({ type })).toBe(false)
   })
 

@@ -95,19 +95,22 @@ export function TransactionsPage() {
     [t],
   )
 
+  const kindLabels = useMemo(
+    () => ({
+      transfer: t('transactions:types.TRANSFER'),
+      financed: t('transactions:types.FINANCED_PURCHASE'),
+    }),
+    [t],
+  )
+
   const transactions = useMemo(() => data ?? [], [data])
   // Recomputed only when the debounced query or a filter changes, not on every keystroke.
   const searched = useMemo(
     () =>
       transactions.filter(transaction =>
-        matchesSearchAndCategory(
-          transaction,
-          { query, category },
-          categoryLabel,
-          t('transactions:types.TRANSFER'),
-        ),
+        matchesSearchAndCategory(transaction, { query, category }, categoryLabel, kindLabels),
       ),
-    [transactions, query, category, categoryLabel, t],
+    [transactions, query, category, categoryLabel, kindLabels],
   )
   const counts = useMemo(() => countByDirection(searched), [searched])
   const groups = useMemo(
@@ -144,6 +147,16 @@ export function TransactionsPage() {
             value: 'transfer' as const,
             label: t('transactions:page.transfers'),
             count: counts.transfer,
+          },
+        ]
+      : []),
+    // Card debt, not spending: its own filter, once the period has one.
+    ...(counts.financed > 0 || filters.direction === 'financed'
+      ? [
+          {
+            value: 'financed' as const,
+            label: t('transactions:page.financed'),
+            count: counts.financed,
           },
         ]
       : []),

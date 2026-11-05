@@ -16,6 +16,7 @@ describe('transaction direction', () => {
       LOAN_GIVEN: 'moved',
       LOAN_REPAYMENT: 'in',
       TRANSFER: 'moved',
+      FINANCED_PURCHASE: 'moved',
     })
   })
 })

@@ -1,9 +1,10 @@
 import { toDateInputValue } from '@/lib/format'
+import { isFinancedPurchase } from '@/lib/installments'
 import { getTransactionDirection } from '@/lib/transactionDirection'
 import { isTransfer } from '@/lib/transfers'
 import type { Category, Transaction } from '@/types'
 
-export type DirectionFilter = 'all' | 'income' | 'expense' | 'transfer'
+export type DirectionFilter = 'all' | 'income' | 'expense' | 'transfer' | 'financed'
 
 export interface ListFilters {
   direction: DirectionFilter
@@ -29,40 +30,67 @@ const MATCHES_DIRECTION: Record<DirectionFilter, (transaction: Transaction) => b
   income: transaction => getTransactionDirection(transaction.type) === 'in',
   expense: transaction => getTransactionDirection(transaction.type) === 'out',
   transfer: isTransfer,
+  financed: isFinancedPurchase,
+}
+
+/**
+ * Rows without a spending category: a transfer has none (the backend stores OTHER), and
+ * a purchase in installments carries what was bought but isn't spending in it (each
+ * installment is). Neither matches a category filter.
+ */
+const outsideCategories = (transaction: Transaction) =>
+  isTransfer(transaction) || isFinancedPurchase(transaction)
+
+/** Names of the kinds without a category, for the search ("Transferencia", "Compra a cuotas"). */
+export interface KindLabels {
+  transfer: string
+  financed: string
 }
 
 /**
  * Search + category, i.e. everything but the direction (the segmented control counts by
- * it). A transfer has no real category (the backend stores OTHER): it never matches a
- * category filter, and the search looks at its label ("Transferencia") and account names.
+ * it). Transfers and purchases in installments never match a category filter (see
+ * `outsideCategories`); the search looks at their label and account names (and the
+ * category of what was bought in installments).
  */
 export function matchesSearchAndCategory(
   transaction: Transaction,
   filters: Pick<ListFilters, 'query' | 'category'>,
   categoryLabel: (category: Category) => string,
-  transferLabel = '',
+  kindLabels: KindLabels = { transfer: '', financed: '' },
 ): boolean {
-  const transfer = isTransfer(transaction)
-  if (filters.category && (transfer || transaction.category !== filters.category)) return false
+  if (
+    filters.category &&
+    (outsideCategories(transaction) || transaction.category !== filters.category)
+  ) {
+    return false
+  }
   const query = normalizeForSearch(filters.query)
   if (!query) return true
-  const texts = transfer
+  const texts = isTransfer(transaction)
     ? [
         transaction.description ?? '',
-        transferLabel,
+        kindLabels.transfer,
         transaction.account?.name ?? '',
         transaction.toAccount?.name ?? '',
       ]
-    : [transaction.description ?? '', categoryLabel(transaction.category)]
+    : isFinancedPurchase(transaction)
+      ? [
+          transaction.description ?? '',
+          kindLabels.financed,
+          transaction.account?.name ?? '',
+          categoryLabel(transaction.category),
+        ]
+      : [transaction.description ?? '', categoryLabel(transaction.category)]
   return texts.some(text => normalizeForSearch(text).includes(query))
 }
 
-/** Categories the period's movements use, for the category filter (transfers have none). */
+/** Categories the period's spending and income use, for the category filter. */
 export function categoriesOf(transactions: readonly Transaction[]): Category[] {
   return [
     ...new Set(
       transactions
-        .filter(transaction => !isTransfer(transaction))
+        .filter(transaction => !outsideCategories(transaction))
         .map(transaction => transaction.category),
     ),
   ]
@@ -76,6 +104,7 @@ export function countByDirection(
     income: transactions.filter(MATCHES_DIRECTION.income).length,
     expense: transactions.filter(MATCHES_DIRECTION.expense).length,
     transfer: transactions.filter(MATCHES_DIRECTION.transfer).length,
+    financed: transactions.filter(MATCHES_DIRECTION.financed).length,
   }
 }
 

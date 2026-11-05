@@ -76,7 +76,7 @@
     }
   },
   "apiErrors": {
-    "conflict": "This is a loan transaction: it's managed from Loans.",
+    "conflict": "A loan or an installment plan manages this transaction: change it from Loans or from the plan, in Settings → My products.",
     "validation": "Check the details: they can't be saved like this.",
     "notFound": "It no longer exists: it may have been deleted. Reload to see the latest.",
     "unknown": "Something went wrong. Try again."

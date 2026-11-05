@@ -3,7 +3,10 @@ import type { Category } from './category'
 
 // Mirrors ITransactionResponse (backend expenses module). The deprecated
 // `monthYear` / `budgetPeriod` fields are intentionally not carried over.
-/** Every type but TRANSFER: movements that have a real category. */
+/**
+ * The types `/transactions` creates with a real category. TRANSFER has no category, and
+ * FINANCED_PURCHASE is only written by an installment plan (`/installment-plans`).
+ */
 export const MOVEMENT_TYPES = [
   'EXPENSE',
   'INCOME',
@@ -13,7 +16,7 @@ export const MOVEMENT_TYPES = [
   'LOAN_REPAYMENT',
 ] as const
 
-export const TRANSACTION_TYPES = [...MOVEMENT_TYPES, 'TRANSFER'] as const
+export const TRANSACTION_TYPES = [...MOVEMENT_TYPES, 'TRANSFER', 'FINANCED_PURCHASE'] as const
 
 export type TransactionType = (typeof TRANSACTION_TYPES)[number]
 export type MovementType = (typeof MOVEMENT_TYPES)[number]
@@ -35,6 +38,13 @@ export interface Transaction {
   toAccount: AccountSummary | null
   recurringExpenseId: string | null
   loanId: string | null
+  /**
+   * Installment plan of its FINANCED_PURCHASE or of a recognized installment. Those rows
+   * are only changed from the plan (`/transactions` answers 409).
+   */
+  installmentPlanId: string | null
+  /** Number of the recognized installment; `null` on the FINANCED_PURCHASE. */
+  installmentNumber: number | null
   periodId: string | null
   createdAt: string
   updatedAt: string

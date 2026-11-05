@@ -62,7 +62,11 @@
     "transferTitle": "New transfer",
     "cardPaymentTitle": "Pay card",
     "editTransferTitle": "Edit transfer",
-    "transfer": "Transfer"
+    "transfer": "Transfer",
+    "planTitle": "Installment plan transaction",
+    "financedReadOnly": "Its plan created this purchase in installments: it raised the card's debt by the full amount, but it doesn't count as spending (each installment does, when it's due). To change or delete it, do it from the plan.",
+    "installmentReadOnly": "Its installment plan recorded this installment. It has no account because the debt is already on the card: the payment is \"Pay card\". To undo it, do it from the plan.",
+    "goToPlans": "Go to My products"
   },
   "types": {
     "EXPENSE": "Expense",
@@ -71,7 +75,8 @@
     "DEBT_PAYMENT": "Debt payment",
     "LOAN_GIVEN": "Loan",
     "LOAN_REPAYMENT": "Loan repayment",
-    "TRANSFER": "Transfer"
+    "TRANSFER": "Transfer",
+    "FINANCED_PURCHASE": "Purchase in installments"
   },
   "toast": {
     "saved": "Transaction saved",
@@ -109,7 +114,8 @@
     "searchPlaceholder": "Search…",
     "addTransfer": "Transfer",
     "payCard": "Pay card",
-    "transfers": "Transfers"
+    "transfers": "Transfers",
+    "financed": "Installment purchases"
   },
   "row": {
     "recurring": "Recurring: {{name}}"
@@ -151,5 +157,8 @@
     },
     "saveValidationError": "Couldn't save it: check that both accounts still exist and are different. A transfer can't be turned into spending or income.",
     "saveError": "Couldn't save the transfer. Try again."
+  },
+  "financed": {
+    "label": "Purchase in installments"
   }
 }

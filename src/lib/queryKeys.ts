@@ -54,6 +54,14 @@ export const queryKeys = {
     all: ['loans'] as const,
     detail: (id: string | undefined) => ['loans', id] as const,
   },
+  installmentPlans: {
+    all: ['installmentPlans'] as const,
+    lists: ['installmentPlans', 'list'] as const,
+    list: (filter: { accountId?: string; status?: string } = {}) =>
+      ['installmentPlans', 'list', filter] as const,
+    detail: (id: string | undefined) => ['installmentPlans', 'detail', id] as const,
+    pending: (periodId: string | undefined) => ['installmentPlans', 'pending', periodId] as const,
+  },
   settings: ['settings'] as const,
   netWorth: ['netWorth'] as const,
 }

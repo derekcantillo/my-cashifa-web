@@ -62,7 +62,11 @@
     "transferTitle": "Nueva transferencia",
     "cardPaymentTitle": "Pagar tarjeta",
     "editTransferTitle": "Editar transferencia",
-    "transfer": "Transferencia"
+    "transfer": "Transferencia",
+    "planTitle": "Movimiento de un plan de cuotas",
+    "financedReadOnly": "Esta compra a cuotas la creó su plan: subió la deuda de la tarjeta por el monto completo, pero no cuenta como gasto (cada cuota sí, cuando vence). Para cambiarla o borrarla, hazlo desde el plan.",
+    "installmentReadOnly": "Esta cuota la registró su plan de cuotas. No tiene cuenta porque la deuda ya está en la tarjeta: el pago es «Pagar tarjeta». Para deshacerla, hazlo desde el plan.",
+    "goToPlans": "Ir a Mis productos"
   },
   "types": {
     "EXPENSE": "Gasto",
@@ -71,7 +75,8 @@
     "DEBT_PAYMENT": "Pago de deuda",
     "LOAN_GIVEN": "Préstamo",
     "LOAN_REPAYMENT": "Abono de préstamo",
-    "TRANSFER": "Transferencia"
+    "TRANSFER": "Transferencia",
+    "FINANCED_PURCHASE": "Compra a cuotas"
   },
   "toast": {
     "saved": "Movimiento guardado",
@@ -109,7 +114,8 @@
     "searchPlaceholder": "Buscar…",
     "addTransfer": "Transferir",
     "payCard": "Pagar tarjeta",
-    "transfers": "Transferencias"
+    "transfers": "Transferencias",
+    "financed": "Compras a cuotas"
   },
   "row": {
     "recurring": "Fijo: {{name}}"
@@ -151,5 +157,8 @@
     },
     "saveValidationError": "No se pudo guardar: revisa que las dos cuentas sigan existiendo y sean distintas. Una transferencia no se puede convertir en gasto ni en ingreso.",
     "saveError": "No se pudo guardar la transferencia. Inténtalo de nuevo."
+  },
+  "financed": {
+    "label": "Compra a cuotas"
   }
 }
