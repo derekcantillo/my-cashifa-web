@@ -27,7 +27,8 @@
       "amountInvalid": "Escribe un monto válido, por ejemplo 48.000",
       "amountPositive": "El monto debe ser mayor que cero",
       "dateRequired": "Elige una fecha",
-      "noteTooLong": "Máximo 255 caracteres"
+      "noteTooLong": "Máximo 255 caracteres",
+      "dateFuture": "Una compra a cuotas no puede tener fecha futura"
     },
     "delete": "Eliminar",
     "deleteConfirm": "¿Eliminar este movimiento?",
@@ -169,5 +170,26 @@
   },
   "financed": {
     "label": "Compra a cuotas"
+  },
+  "installments": {
+    "legend": "Compra a cuotas",
+    "toggle": "A cuotas",
+    "explainOff": "Actívalo si pagaste a cuotas: la deuda de la tarjeta sube por el total, pero el gasto son las cuotas, cada una cuando vence.",
+    "explainOn": "Se crea un plan de cuotas: la tarjeta queda debiendo el total (no cuenta como gasto) y cada cuota aparece en «Fijos por registrar» cuando vence, con esta categoría.",
+    "needsCycle": "Para registrar cuotas, la tarjeta necesita su día de corte y de pago (Ajustes → Mis productos → Configurar).",
+    "count": "Número de cuotas",
+    "rate": "Tasa mensual (%)",
+    "rateHint": "la de la tarjeta",
+    "legacy": "Compra anterior (ya está en el extracto)",
+    "legacyHint": "Para una compra de antes del último extracto ajustado: no cambia la deuda de la tarjeta, porque ya está dentro.",
+    "current": "Cuota actual según el extracto",
+    "optional": "opcional",
+    "recognize": "Las cuotas cuentan como gasto",
+    "recognizeHint": "Apágalo si esta compra ya está registrada como gasto en Cashifa.",
+    "beforeAnchor": "Esta compra es de antes del último extracto ajustado de la tarjeta: su deuda ya está dentro del saldo. Márcala como «Compra anterior».",
+    "saved_one": "Compra a cuotas guardada: {{count}} cuota de {{amount}}",
+    "saved_other": "Compra a cuotas guardada: {{count}} cuotas de {{amount}}",
+    "savedLegacy_one": "Compra anterior guardada: {{count}} cuota de {{amount}}",
+    "savedLegacy_other": "Compra anterior guardada: {{count}} cuotas de {{amount}}"
   }
 }

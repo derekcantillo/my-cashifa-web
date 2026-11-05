@@ -20,9 +20,22 @@ import {
   useModalClose,
   useModalUnsavedChanges,
 } from '@/components/ui'
+import { InstallmentToggleFields } from '@/features/installments/components/InstallmentToggleFields'
+import { isBeforeCardAnchor } from '@/features/installments/lib/planForm'
+import { planErrorMessages } from '@/features/installments/lib/planView'
+import {
+  installmentToggleDefaults,
+  installmentToggleState,
+  toPurchasePlanInput,
+  validateInstallmentToggle,
+  type InstallmentToggleValues,
+  type ToggleErrorCode,
+  type ToggleField,
+} from '@/features/installments/lib/purchaseToggle'
 import {
   useAccounts,
   useApiErrorMessages,
+  useCreateInstallmentPlan,
   useCreateTransaction,
   useDeleteTransaction,
   useFormatters,
@@ -93,6 +106,7 @@ type ErrorCode =
   | 'amountInvalid'
   | 'amountPositive'
   | 'dateRequired'
+  | 'dateFuture'
   | 'noteTooLong'
 
 function createSchema(locale: string) {
@@ -143,10 +157,11 @@ export function TransactionForm({
   recurringExpenses,
   onDone,
 }: TransactionFormProps) {
-  const { t } = useTranslation(['transactions', 'categories'])
+  const { t } = useTranslation(['transactions', 'categories', 'settings'])
   const { locale, money } = useFormatters()
   const { data: accounts = [] } = useAccounts()
   const createTransaction = useCreateTransaction()
+  const createPlan = useCreateInstallmentPlan()
   const updateTransaction = useUpdateTransaction()
   const deleteTransaction = useDeleteTransaction()
   const pushToast = useToastStore(state => state.push)
@@ -165,6 +180,12 @@ export function TransactionForm({
   const markEdited = (field: 'amount' | 'category') =>
     setEditedByUser(current => (current[field] ? current : { ...current, [field]: true }))
   const typeIsEditable = !transaction || isFormType(transaction.type)
+  // "A cuotas": a new card expense can become an installment plan instead.
+  const [installmentsOn, setInstallmentsOn] = useState(false)
+  const [toggle, setToggle] = useState<InstallmentToggleValues | null>(null)
+  const [toggleErrors, setToggleErrors] = useState<Partial<Record<ToggleField, ToggleErrorCode>>>(
+    {},
+  )
 
   const {
     control,
@@ -172,6 +193,7 @@ export function TransactionForm({
     handleSubmit,
     setValue,
     getValues,
+    setError,
     formState: { errors, dirtyFields, isDirty, isSubmitting },
   } = useForm<FormValues, unknown, SubmitValues>({
     resolver: zodResolver(schema),
@@ -201,12 +223,20 @@ export function TransactionForm({
         },
   })
 
-  useModalUnsavedChanges(isDirty && !isSubmitting)
+  useModalUnsavedChanges((isDirty || installmentsOn) && !isSubmitting)
 
-  const [type, amount, date, recurringExpenseId, description] = useWatch({
+  const [type, amount, date, recurringExpenseId, description, accountId] = useWatch({
     control,
-    name: ['type', 'amount', 'date', 'recurringExpenseId', 'description'],
+    name: ['type', 'amount', 'date', 'recurringExpenseId', 'description', 'accountId'],
   })
+  const selectedAccount = accounts.find(account => account.id === accountId)
+  const toggleState =
+    !transaction && !recurringExpense && type === 'EXPENSE'
+      ? installmentToggleState(selectedAccount)
+      : 'none'
+  const toggleValues = toggle ?? installmentToggleDefaults(selectedAccount, locale)
+  const asPlan = installmentsOn && toggleState === 'available'
+  const cardRateMissing = (selectedAccount?.creditCard?.defaultMonthlyRate ?? null) === null
 
   const categories = categoriesForType(type, transaction?.category)
   const recurringById = useMemo(() => {
@@ -266,8 +296,55 @@ export function TransactionForm({
     },
   })
 
+  const turnInstallments = (enabled: boolean) => {
+    setInstallmentsOn(enabled)
+    setToggleErrors({})
+    if (enabled && !toggle) setToggle(installmentToggleDefaults(selectedAccount, locale))
+  }
+
+  /** Creates the plan instead of a movement; `false` when the "A cuotas" fields need fixing. */
+  const savePlan = async (values: SubmitValues): Promise<boolean> => {
+    const card = selectedAccount
+    if (!card) return false
+    const found = validateInstallmentToggle(toggleValues, {
+      rateRequired: cardRateMissing,
+      beforeAnchor: isBeforeCardAnchor(values.date, card),
+    })
+    setToggleErrors(found)
+    // A plan can't start in the future (the backend answers 400).
+    const future = values.date > toDateInputValue()
+    if (future) setError('date', { message: 'dateFuture' })
+    if (Object.keys(found).length > 0 || future) return false
+    const plan = await createPlan.mutateAsync(
+      toPurchasePlanInput(
+        {
+          accountId: card.id,
+          amount: parseAmountInput(values.amount, locale),
+          category: values.category,
+          date: values.date,
+          note: values.description,
+        },
+        toggleValues,
+        t(CATEGORY_META[values.category].translationKey),
+      ),
+    )
+    pushToast(
+      t(
+        toggleValues.legacy
+          ? 'transactions:installments.savedLegacy'
+          : 'transactions:installments.saved',
+        { count: plan.installmentCount, amount: money(plan.installmentAmount) },
+      ),
+    )
+    return true
+  }
+
   const onSubmit = async (values: SubmitValues) => {
     const amount = parseAmountInput(values.amount, locale)
+    if (asPlan) {
+      if (await savePlan(values)) onDone()
+      return
+    }
     if (!transaction) {
       const input: CreateTransactionInput = {
         type: values.type,
@@ -321,11 +398,16 @@ export function TransactionForm({
   const noteError = errorText(errors.description?.message)
   // A 400 here is most likely a category that doesn't match the linked recurring
   // expense; a 409, a loan movement opened from stale data.
-  const saveError = apiErrorMessage(createTransaction.error ?? updateTransaction.error, {
-    ...apiErrorMessages,
-    validation: t('transactions:form.saveValidationError'),
-    unknown: t('transactions:form.saveError'),
-  })
+  const saveError = asPlan
+    ? apiErrorMessage(
+        createPlan.error,
+        planErrorMessages('create', apiErrorMessages, key => t(`settings:plans.errors.${key}`)),
+      )
+    : apiErrorMessage(createTransaction.error ?? updateTransaction.error, {
+        ...apiErrorMessages,
+        validation: t('transactions:form.saveValidationError'),
+        unknown: t('transactions:form.saveError'),
+      })
   const deleteError = apiErrorMessage(deleteTransaction.error, {
     ...apiErrorMessages,
     unknown: t('transactions:form.deleteError'),
@@ -405,7 +487,8 @@ export function TransactionForm({
           error={categoryError}
         />
 
-        {type === 'EXPENSE' ? (
+        {asPlan ? null : type === 'EXPENSE' ? (
+          // A plan can't be linked to a recurring expense: hidden while "A cuotas" is on.
           <RecurringLinkField
             value={recurringExpenseId}
             originalId={transaction?.recurringExpenseId ?? undefined}
@@ -439,7 +522,22 @@ export function TransactionForm({
             label={t('transactions:form.account')}
             hint={t('transactions:form.optional')}
           >
-            <Select id="transaction-account" {...register('accountId')}>
+            <Select
+              id="transaction-account"
+              {...register('accountId', {
+                onChange: event => {
+                  // Another card: its own rate replaces the previous card's.
+                  if (!toggle) return
+                  const next = accounts.find(
+                    account => account.id === (event.target as HTMLSelectElement).value,
+                  )
+                  setToggle({
+                    ...toggle,
+                    monthlyRate: installmentToggleDefaults(next, locale).monthlyRate,
+                  })
+                },
+              })}
+            >
               <option value="">{t('transactions:form.noAccount')}</option>
               {accounts.map(account => (
                 <option key={account.id} value={account.id}>
@@ -449,6 +547,21 @@ export function TransactionForm({
             </Select>
           </Field>
         </div>
+
+        {toggleState !== 'none' && (
+          <InstallmentToggleFields
+            state={toggleState}
+            enabled={installmentsOn}
+            onEnabledChange={turnInstallments}
+            values={toggleValues}
+            onChange={patch => {
+              setToggle({ ...toggleValues, ...patch })
+              setToggleErrors({})
+            }}
+            errors={toggleErrors}
+            rateRequired={cardRateMissing}
+          />
+        )}
 
         <Field
           id="transaction-note"

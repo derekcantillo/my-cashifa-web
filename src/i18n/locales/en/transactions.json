@@ -27,7 +27,8 @@
       "amountInvalid": "Enter a valid amount, e.g. 48,000",
       "amountPositive": "The amount must be greater than zero",
       "dateRequired": "Pick a date",
-      "noteTooLong": "255 characters max"
+      "noteTooLong": "255 characters max",
+      "dateFuture": "A purchase in installments can't have a future date"
     },
     "delete": "Delete",
     "deleteConfirm": "Delete this transaction?",
@@ -169,5 +170,26 @@
   },
   "financed": {
     "label": "Purchase in installments"
+  },
+  "installments": {
+    "legend": "Purchase in installments",
+    "toggle": "In installments",
+    "explainOff": "Turn it on if you paid in installments: the card's debt goes up by the total, but the spending is each installment, when it's due.",
+    "explainOn": "An installment plan is created: the card owes the total (it isn't spending) and each installment shows in \"Recurring to log\" when it's due, with this category.",
+    "needsCycle": "To log installments, the card needs its cut and payment days (Settings → My products → Configure).",
+    "count": "Number of installments",
+    "rate": "Monthly rate (%)",
+    "rateHint": "the card's",
+    "legacy": "Earlier purchase (already on the statement)",
+    "legacyHint": "For a purchase from before the last matched statement: the card's debt doesn't change, it's already inside.",
+    "current": "Current installment on the statement",
+    "optional": "optional",
+    "recognize": "Installments count as spending",
+    "recognizeHint": "Turn it off if this purchase is already logged as an expense in Cashifa.",
+    "beforeAnchor": "This purchase is from before the card's last matched statement: its debt is already in the balance. Mark it as \"Earlier purchase\".",
+    "saved_one": "Purchase in installments saved: {{count}} installment of {{amount}}",
+    "saved_other": "Purchase in installments saved: {{count}} installments of {{amount}}",
+    "savedLegacy_one": "Earlier purchase saved: {{count}} installment of {{amount}}",
+    "savedLegacy_other": "Earlier purchase saved: {{count}} installments of {{amount}}"
   }
 }
