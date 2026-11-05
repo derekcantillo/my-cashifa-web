@@ -3,11 +3,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Amount, Button } from '@/components/ui'
+import { CardPlans } from '@/features/installments/components/CardPlans'
 import { useFormatters } from '@/hooks'
 import { dateKeyToDate, formatDayMonth } from '@/lib/format'
 import { useAccountModalStore } from '@/store/accountModalStore'
 import { useTransactionModalStore } from '@/store/transactionModalStore'
-import type { Account } from '@/types'
+import type { Account, InstallmentPlan } from '@/types'
 
 import {
   cardSummaryParts,
@@ -27,10 +28,17 @@ const ICONS: Record<ProductKind, LucideIcon> = {
 
 /**
  * One product of "Mis productos". Accounts and wallets: balance (and the debit card).
- * Credit card: what's owed, available, over limit and limit, cut and next payment, and
- * its actions; without a limit it only asks to be configured.
+ * Credit card: what's owed, available, over limit and limit, cut and next payment, its
+ * actions and its installment plans; without a limit it only asks to be configured.
  */
-export function ProductRow({ account }: { account: Account }) {
+export function ProductRow({
+  account,
+  plans = [],
+}: {
+  account: Account
+  /** The card's installment plans. */
+  plans?: readonly InstallmentPlan[]
+}) {
   const { t } = useTranslation('settings')
   const { money, locale } = useFormatters()
   const openAccount = useAccountModalStore(state => state.open)
@@ -57,7 +65,8 @@ export function ProductRow({ account }: { account: Account }) {
           t('products.nextPayment', {
             date: formatDayMonth(dateKeyToDate(card.nextPaymentDate), locale),
           }),
-        card.activePlans > 0 && t('products.activePlans', { count: card.activePlans }),
+        card.remainingInstallmentPrincipal > 0 &&
+          t('products.installmentsToBill', { amount: money(card.remainingInstallmentPrincipal) }),
       ].filter(Boolean)
     : []
 
@@ -130,6 +139,7 @@ export function ProductRow({ account }: { account: Account }) {
           </>
         )}
       </div>
+      {kind === 'card' && <CardPlans card={account} plans={plans} />}
       {anchoring && <StatementAnchorModal account={account} onClose={() => setAnchoring(false)} />}
     </li>
   )

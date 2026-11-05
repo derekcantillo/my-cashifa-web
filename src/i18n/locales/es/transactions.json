@@ -66,7 +66,8 @@
     "planTitle": "Movimiento de un plan de cuotas",
     "financedReadOnly": "Esta compra a cuotas la creó su plan: subió la deuda de la tarjeta por el monto completo, pero no cuenta como gasto (cada cuota sí, cuando vence). Para cambiarla o borrarla, hazlo desde el plan.",
     "installmentReadOnly": "Esta cuota la registró su plan de cuotas. No tiene cuenta porque la deuda ya está en la tarjeta: el pago es «Pagar tarjeta». Para deshacerla, hazlo desde el plan.",
-    "goToPlans": "Ir a Mis productos"
+    "goToPlans": "Ir a Mis productos",
+    "viewPlan": "Ver plan"
   },
   "types": {
     "EXPENSE": "Gasto",

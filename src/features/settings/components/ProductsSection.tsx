@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 
 import { InlineError, Skeleton } from '@/components/ui'
-import { useAccounts, useFormatters, useInstitutions } from '@/hooks'
+import { plansByAccount } from '@/features/installments/lib/planView'
+import { useAccounts, useFormatters, useInstallmentPlans, useInstitutions } from '@/hooks'
 import { useAccountModalStore } from '@/store/accountModalStore'
 
 import { groupProducts } from '../lib/products'
@@ -9,12 +10,18 @@ import { InstitutionHeader } from './InstitutionHeader'
 import { ProductRow } from './ProductRow'
 import { AddButton, SettingsSection } from './SettingsSection'
 
-/** "Mis productos": accounts, wallets and cards grouped by institution, "Sin entidad" last. */
+/**
+ * "Mis productos": accounts, wallets and cards grouped by institution, "Sin entidad" last.
+ * Each card lists its installment plans.
+ */
 export function ProductsSection() {
   const { t } = useTranslation('settings')
   const { locale } = useFormatters()
   const accounts = useAccounts()
   const institutions = useInstitutions()
+  // Every card's plans in one request; a failure here leaves the products usable.
+  const plans = useInstallmentPlans()
+  const cardPlans = plansByAccount(plans.data ?? [])
   const openModal = useAccountModalStore(state => state.open)
 
   const isError = accounts.isError || institutions.isError
@@ -49,6 +56,11 @@ export function ProductsSection() {
         <p className="py-6 text-ink-muted">{t('products.empty')}</p>
       ) : (
         <div className="divide-y divide-border">
+          {plans.isError && (
+            <div className="py-3">
+              <InlineError onRetry={() => void plans.refetch()} />
+            </div>
+          )}
           {groups.map(group => (
             <section
               key={group.id ?? 'none'}
@@ -60,7 +72,11 @@ export function ProductsSection() {
               ) : (
                 <ul className="divide-y divide-border">
                   {group.accounts.map(account => (
-                    <ProductRow key={account.id} account={account} />
+                    <ProductRow
+                      key={account.id}
+                      account={account}
+                      plans={cardPlans.get(account.id) ?? []}
+                    />
                   ))}
                 </ul>
               )}

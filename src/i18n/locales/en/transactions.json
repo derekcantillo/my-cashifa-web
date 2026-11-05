@@ -66,7 +66,8 @@
     "planTitle": "Installment plan transaction",
     "financedReadOnly": "Its plan created this purchase in installments: it raised the card's debt by the full amount, but it doesn't count as spending (each installment does, when it's due). To change or delete it, do it from the plan.",
     "installmentReadOnly": "Its installment plan recorded this installment. It has no account because the debt is already on the card: the payment is \"Pay card\". To undo it, do it from the plan.",
-    "goToPlans": "Go to My products"
+    "goToPlans": "Go to My products",
+    "viewPlan": "View plan"
   },
   "types": {
     "EXPENSE": "Expense",

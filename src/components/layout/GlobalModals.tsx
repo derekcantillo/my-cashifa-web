@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 're
 
 import { useAccountModalStore } from '@/store/accountModalStore'
 import { useGoalModalStore } from '@/store/goalModalStore'
+import { useInstallmentPlanModalStore } from '@/store/installmentPlanModalStore'
 import { useLoanModalStore } from '@/store/loanModalStore'
 import { useRecurringExpenseModalStore } from '@/store/recurringExpenseModalStore'
 import { useTransactionModalStore } from '@/store/transactionModalStore'
@@ -30,6 +31,12 @@ const RecurringExpenseFormModal = lazy(() =>
   })),
 )
 
+const InstallmentPlanModal = lazy(() =>
+  import('@/features/installments/components/InstallmentPlanModal').then(m => ({
+    default: m.InstallmentPlanModal,
+  })),
+)
+
 function LazyModal({ Modal }: { Modal: LazyExoticComponent<ComponentType> }) {
   return (
     <Suspense fallback={null}>
@@ -45,6 +52,7 @@ export function GlobalModals() {
   const loanOpen = useLoanModalStore(state => state.isOpen)
   const accountOpen = useAccountModalStore(state => state.isOpen)
   const recurringOpen = useRecurringExpenseModalStore(state => state.isOpen)
+  const planOpen = useInstallmentPlanModalStore(state => state.isOpen)
 
   return (
     <>
@@ -53,6 +61,7 @@ export function GlobalModals() {
       {loanOpen && <LazyModal Modal={LoanFormModal} />}
       {accountOpen && <LazyModal Modal={AccountFormModal} />}
       {recurringOpen && <LazyModal Modal={RecurringExpenseFormModal} />}
+      {planOpen && <LazyModal Modal={InstallmentPlanModal} />}
     </>
   )
 }
