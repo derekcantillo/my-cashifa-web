@@ -2,10 +2,20 @@ import { create } from 'zustand'
 
 import type { RecurringExpense } from '@/types'
 
-/** Create mode of a transfer: "Pagar tarjeta" preselects a credit card as destination. */
+/**
+ * Create mode of a transfer: "Pagar tarjeta" preselects a credit card as destination;
+ * switching a new movement to "Transferencia" carries what was already typed.
+ */
 export interface TransferModalPreset {
   toAccountId?: string
   cardPayment?: boolean
+  /** As typed in the movement form ("48.000"). */
+  amount?: string
+  /** `YYYY-MM-DD`. */
+  date?: string
+  description?: string
+  /** The movement's account becomes the origin (unless it's the destination). */
+  accountId?: string
 }
 
 interface TransactionModalState {

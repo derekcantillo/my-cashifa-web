@@ -16,9 +16,9 @@
   },
   "accounts": {
     "noInitialBalance": "No starting balance",
-    "define": "Set it",
-    "defineLabel": "Set the starting balance of {{name}} in Settings",
-    "manage": "Manage accounts",
+    "define": "Match the bank balance",
+    "defineLabel": "Match {{name}} to the bank balance in Settings → My products",
+    "manage": "See in My products",
     "emptyTitle": "No accounts yet",
     "emptyBody": "Create your first account in Settings so its balance counts toward your net worth.",
     "emptyCta": "Create an account"

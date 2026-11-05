@@ -123,11 +123,15 @@ export function anchorPreview(input: StatementBalanceInput): {
 
 /**
  * Only the newest adjustment can be undone, and only once: the backend restores an
- * anchor only while it is the current one (409 otherwise).
+ * anchor only while it is the current one (409 otherwise). When the newest one is itself
+ * a reversal, undoing it puts back what it undid: the button says "Rehacer".
  */
-export function undoableAdjustmentId(history: readonly BalanceAdjustment[]): string | null {
+export function undoableAdjustment(
+  history: readonly Pick<BalanceAdjustment, 'id' | 'reason' | 'revertedById'>[],
+): { id: string; redo: boolean } | null {
   const [newest] = history
-  return newest && newest.revertedById === null ? newest.id : null
+  if (!newest || newest.revertedById !== null) return null
+  return { id: newest.id, redo: newest.reason === 'REVERT' }
 }
 
 /** Save errors by status: 400 a date or amount the backend rejected; 409 an undo too late. */

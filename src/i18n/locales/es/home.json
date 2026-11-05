@@ -43,7 +43,8 @@
     "seeAll": "Ver todos",
     "emptyTitle": "Sin movimientos",
     "emptyBody": "Todavía no registraste movimientos en este periodo.",
-    "register": "Registrar gasto"
+    "register": "Registrar gasto",
+    "payCard": "Pagar tarjeta"
   },
   "netWorth": {
     "title": "Patrimonio neto",

@@ -1,4 +1,4 @@
-import { Plus, Receipt } from 'lucide-react'
+import { CreditCard, Plus, Receipt } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -10,7 +10,7 @@ import {
   TransactionRow,
   TransactionRowsSkeleton,
 } from '@/components/ui'
-import { useTransactions } from '@/hooks'
+import { useAccounts, useTransactions } from '@/hooks'
 import { cn } from '@/lib/cn'
 import { ROUTES } from '@/lib/routes'
 import { useTransactionModalStore } from '@/store/transactionModalStore'
@@ -29,6 +29,10 @@ export function RecentTransactionsCard({ periodId, className }: RecentTransactio
   // Same query as the spending pace card: fetched once.
   const { data, isPending, isError, refetch } = useTransactions(periodId)
   const openModal = useTransactionModalStore(state => state.open)
+  const openTransfer = useTransactionModalStore(state => state.openTransfer)
+  // "Pagar tarjeta" only once there's a credit card to pay (as in Gastos).
+  const { data: accounts } = useAccounts()
+  const hasCard = (accounts ?? []).some(account => account.type === 'CREDIT_CARD')
 
   const recent = [...(data ?? [])]
     .sort((a, b) => b.transactionDate.localeCompare(a.transactionDate))
@@ -36,7 +40,23 @@ export function RecentTransactionsCard({ periodId, className }: RecentTransactio
 
   return (
     <Card as="section" aria-labelledby="recent-title" className={cn('flex flex-col', className)}>
-      <CardHeader title={t('recent.title')} titleId="recent-title" />
+      <CardHeader
+        title={t('recent.title')}
+        titleId="recent-title"
+        action={
+          hasCard && (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={CreditCard}
+              className="-mr-2"
+              onClick={() => openTransfer({ cardPayment: true })}
+            >
+              {t('recent.payCard')}
+            </Button>
+          )
+        }
+      />
 
       <div className="mt-2 flex flex-1 flex-col">
         {isError ? (

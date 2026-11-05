@@ -55,12 +55,19 @@ export interface TransferPreset {
   toAccountId?: string
   /** "Pagar tarjeta": the destination is the first credit card unless one is given. */
   cardPayment?: boolean
+  /** Carried from the movement form when switching to "Transferencia". */
+  amount?: string
+  date?: string
+  description?: string
+  /** Origin carried from the movement form. */
+  accountId?: string
 }
 
 /**
- * Starting values of a new transfer. The origin is the first account that isn't a credit
- * card (where money usually comes from); the destination is the preset one, the first
- * card for a card payment, or empty for the user to pick.
+ * Starting values of a new transfer. The origin is the preset one (the account picked in
+ * the movement form) or the first account that isn't a credit card (where money usually
+ * comes from); the destination is the preset one, the first card for a card payment, or
+ * empty for the user to pick. Amount, date and note carry over from the movement form.
  */
 export function transferDefaults(
   accounts: readonly Pick<AccountSummary, 'id' | 'type'>[],
@@ -69,13 +76,16 @@ export function transferDefaults(
 ): TransferFormValues {
   const toAccountId =
     preset.toAccountId ?? (preset.cardPayment ? accounts.find(isCard)?.id : undefined) ?? ''
-  const origin = accounts.find(account => !isCard(account) && account.id !== toAccountId)
+  const carried = accounts.find(
+    account => account.id === preset.accountId && account.id !== toAccountId,
+  )
+  const origin = carried ?? accounts.find(account => !isCard(account) && account.id !== toAccountId)
   return {
     accountId: origin?.id ?? '',
     toAccountId,
-    amount: '',
-    date: today,
-    description: '',
+    amount: preset.amount ?? '',
+    date: preset.date || today,
+    description: preset.description ?? '',
   }
 }
 

@@ -87,7 +87,9 @@
       "amountInvalid": "Escribe un monto válido, por ejemplo 4.539.024",
       "limitRequired": "Escribe el cupo: es lo que configura la tarjeta",
       "limitInvalid": "El cupo debe ser mayor que cero"
-    }
+    },
+    "redo": "Rehacer",
+    "redone": "Ajuste rehecho"
   },
   "accounts": {
     "title": "Cuentas",

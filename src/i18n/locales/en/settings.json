@@ -87,7 +87,9 @@
       "amountInvalid": "Enter a valid amount, e.g. 4,539,024",
       "limitRequired": "Enter the limit: it's what sets up the card",
       "limitInvalid": "The limit must be greater than zero"
-    }
+    },
+    "redo": "Redo",
+    "redone": "Adjustment redone"
   },
   "accounts": {
     "title": "Accounts",

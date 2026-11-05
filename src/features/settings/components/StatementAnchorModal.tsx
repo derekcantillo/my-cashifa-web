@@ -43,7 +43,7 @@ import {
   createCardStatementSchema,
   toBankBalanceInput,
   toCardStatementInput,
-  undoableAdjustmentId,
+  undoableAdjustment,
   type AnchorErrorCode,
   type BankBalanceValues,
   type CardStatementValues,
@@ -60,7 +60,8 @@ type Step =
  * "Ajustar al extracto" (card: cut date, debt, limit) or "Ajustar al saldo del banco"
  * (date, balance). Three steps: the form, a review that says in plain words what
  * changes, and the result with the balance before and after from the backend (and
- * "Deshacer"). The history of adjustments is below, with "Deshacer" on the newest.
+ * "Deshacer"). The history of adjustments is below, with "Deshacer" on the newest (or
+ * "Rehacer", when the newest is itself a reversal).
  */
 export function StatementAnchorModal({
   account,
@@ -445,7 +446,10 @@ const REASON_KEYS = {
   REVERT: 'anchor.reasons.REVERT',
 } as const
 
-/** Every anchor change, newest first; "Deshacer" only on the newest one not undone. */
+/**
+ * Every anchor change, newest first; "Deshacer" only on the newest one not undone, or
+ * "Rehacer" when that one is a reversal (undoing it puts the reverted adjustment back).
+ */
 function History({ account }: { account: Account }) {
   const { t } = useTranslation('settings')
   const { shortDate } = useFormatters()
@@ -454,7 +458,7 @@ function History({ account }: { account: Account }) {
   const revert = useRevertAdjustment()
   const apiErrorMessages = useApiErrorMessages()
   const pushToast = useToastStore(state => state.push)
-  const undoable = history.data ? undoableAdjustmentId(history.data) : null
+  const undoable = history.data ? undoableAdjustment(history.data) : null
   const error = apiErrorMessage(revert.error, revertErrorMessages(apiErrorMessages, t))
 
   const label = (item: BalanceAdjustment) =>
@@ -489,7 +493,7 @@ function History({ account }: { account: Account }) {
                   {item.revertedById && ` · ${t('anchor.historyUndone')}`}
                 </p>
               </div>
-              {item.id === undoable && (
+              {item.id === undoable?.id && (
                 <Button
                   size="sm"
                   variant="ghost"
@@ -497,11 +501,14 @@ function History({ account }: { account: Account }) {
                   onClick={() =>
                     revert.mutate(
                       { id: account.id, adjustmentId: item.id },
-                      { onSuccess: () => pushToast(t('anchor.undone')) },
+                      {
+                        onSuccess: () =>
+                          pushToast(t(undoable.redo ? 'anchor.redone' : 'anchor.undone')),
+                      },
                     )
                   }
                 >
-                  {t('anchor.undo')}
+                  {t(undoable.redo ? 'anchor.redo' : 'anchor.undo')}
                 </Button>
               )}
             </li>

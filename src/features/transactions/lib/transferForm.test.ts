@@ -96,6 +96,30 @@ describe('transfer defaults', () => {
     })
   })
 
+  it('switching a movement to "Transferencia" keeps its amount, date, note and account', () => {
+    expect(
+      transferDefaults(ACCOUNTS, {
+        amount: '48.000',
+        date: '2026-11-02',
+        description: 'Bolsillo',
+        accountId: 'nequi',
+      }),
+    ).toEqual({
+      accountId: 'nequi',
+      toAccountId: '',
+      amount: '48.000',
+      date: '2026-11-02',
+      description: 'Bolsillo',
+    })
+  })
+
+  it('a carried account that is the destination is not the origin too', () => {
+    expect(transferDefaults(ACCOUNTS, { accountId: 'visa', cardPayment: true })).toMatchObject({
+      accountId: 'savings',
+      toAccountId: 'visa',
+    })
+  })
+
   it('works without accounts', () => {
     expect(transferDefaults([], { cardPayment: true })).toMatchObject({
       accountId: '',

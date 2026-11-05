@@ -436,7 +436,15 @@ export function TransactionForm({
             label={t('transactions:form.type')}
             value={isFormType(type) ? type : 'EXPENSE'}
             onChange={(next: TypeChoice) =>
-              next === 'TRANSFER' ? openTransfer() : changeType(next)
+              next === 'TRANSFER'
+                ? // What was typed carries over to the transfer form.
+                  openTransfer({
+                    amount: getValues('amount'),
+                    date: getValues('date'),
+                    description: getValues('description'),
+                    accountId: getValues('accountId') || undefined,
+                  })
+                : changeType(next)
             }
             options={typeChoices({
               isNew: !transaction,

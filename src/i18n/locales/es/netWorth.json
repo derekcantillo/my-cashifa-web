@@ -16,9 +16,9 @@
   },
   "accounts": {
     "noInitialBalance": "Sin saldo inicial",
-    "define": "Definir",
-    "defineLabel": "Definir el saldo inicial de {{name}} en Ajustes",
-    "manage": "Administrar cuentas",
+    "define": "Ajustar al saldo del banco",
+    "defineLabel": "Ajustar {{name}} al saldo del banco en Ajustes → Mis productos",
+    "manage": "Ver en Mis productos",
     "emptyTitle": "Aún no tienes cuentas",
     "emptyBody": "Crea tu primera cuenta en Ajustes para que su saldo cuente en tu patrimonio.",
     "emptyCta": "Crear una cuenta"

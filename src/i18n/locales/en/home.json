@@ -43,7 +43,8 @@
     "seeAll": "See all",
     "emptyTitle": "No transactions",
     "emptyBody": "You haven't added any transactions this period yet.",
-    "register": "Add expense"
+    "register": "Add expense",
+    "payCard": "Pay card"
   },
   "netWorth": {
     "title": "Net worth",

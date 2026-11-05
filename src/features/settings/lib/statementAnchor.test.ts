@@ -12,7 +12,7 @@ import {
   createCardStatementSchema,
   toBankBalanceInput,
   toCardStatementInput,
-  undoableAdjustmentId,
+  undoableAdjustment,
 } from './statementAnchor'
 
 vi.mock('@/i18n', () => ({ default: { resolvedLanguage: 'es' } }))
@@ -136,16 +136,29 @@ describe('bank balance', () => {
   })
 })
 
-describe('undoableAdjustmentId', () => {
-  const adjustment = (id: string, revertedById: string | null = null) =>
-    ({ id, revertedById }) as BalanceAdjustment
+describe('undoableAdjustment', () => {
+  const adjustment = (
+    id: string,
+    reason: BalanceAdjustment['reason'],
+    revertedById: string | null = null,
+  ) => ({ id, reason, revertedById })
 
   it('only the newest, and only if it was not undone', () => {
-    expect(undoableAdjustmentId([adjustment('revert'), adjustment('statement', 'revert')])).toBe(
-      'revert',
-    )
-    expect(undoableAdjustmentId([adjustment('statement', 'revert')])).toBeNull()
-    expect(undoableAdjustmentId([])).toBeNull()
+    expect(undoableAdjustment([adjustment('statement', 'STATEMENT')])).toEqual({
+      id: 'statement',
+      redo: false,
+    })
+    expect(undoableAdjustment([adjustment('statement', 'STATEMENT', 'revert')])).toBeNull()
+    expect(undoableAdjustment([])).toBeNull()
+  })
+
+  it('undoing a reversal redoes the adjustment it undid', () => {
+    expect(
+      undoableAdjustment([
+        adjustment('revert', 'REVERT'),
+        adjustment('statement', 'STATEMENT', 'revert'),
+      ]),
+    ).toEqual({ id: 'revert', redo: true })
   })
 })
 

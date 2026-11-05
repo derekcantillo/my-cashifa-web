@@ -30,6 +30,42 @@ function account(
   }
 }
 
+/**
+ * A credit card with the backend's figures: configured (with a limit) its balance is
+ * ≤ 0 when owed, `debt = max(0, −balance)`, `available = max(0, limit − debt)`,
+ * `overLimit = max(0, debt − limit)`; without a limit only the balance is known.
+ */
+function card(
+  id: string,
+  name: string,
+  currentBalance: number,
+  creditLimit: number | null,
+  installments: { activePlans: number; remainingInstallmentPrincipal: number } = {
+    activePlans: 0,
+    remainingInstallmentPrincipal: 0,
+  },
+): Account {
+  const debt = Math.max(0, -currentBalance)
+  const configured = creditLimit !== null
+  return {
+    ...account(id, name, 'CREDIT_CARD', currentBalance),
+    creditCard: {
+      configured,
+      creditLimit,
+      statementDay: 31,
+      paymentDueDay: 17,
+      defaultMonthlyRate: 2.1155,
+      defaultEffectiveAnnualRate: 28.56,
+      debt: configured ? debt : null,
+      available: configured ? Math.max(0, creditLimit - debt) : null,
+      overLimit: configured ? Math.max(0, debt - creditLimit) : null,
+      nextStatementDate: '2026-11-30',
+      nextPaymentDate: '2026-12-17',
+      ...installments,
+    },
+  }
+}
+
 function loan(id: string, borrowerName: string, amount: number, amountRepaid: number): Loan {
   return {
     id,
@@ -67,6 +103,12 @@ function goal(id: string, name: string, currentAmount: number): Goal {
 /** /net-worth computed from the rows with the backend's formulas, so subtotals reconcile. */
 function netWorthOf(accounts: Account[], loans: Loan[], goals: Goal[]): NetWorth {
   const cards = accounts.filter(item => item.type === 'CREDIT_CARD')
+  const configured = cards.filter(item => item.creditCard?.configured)
+  const creditCardsDebt = configured.reduce((sum, item) => sum + (item.creditCard?.debt ?? 0), 0)
+  const creditCardsAvailable = configured.reduce(
+    (sum, item) => sum + (item.creditCard?.available ?? 0),
+    0,
+  )
   const accountsBalance = assetAccounts(accounts).reduce(
     (sum, item) => sum + item.currentBalance,
     0,
@@ -77,18 +119,16 @@ function netWorthOf(accounts: Account[], loans: Loan[], goals: Goal[]): NetWorth
   const goalsSavings = goals.reduce((sum, item) => sum + item.currentAmount, 0)
   return {
     assets: { accountsBalance, receivables },
-    liabilities: { debts: 0, creditCardsDebt: 0 },
+    liabilities: { debts: 0, creditCardsDebt },
     info: {
       goalsSavings,
-      creditCardsAvailable: 0,
-      unconfiguredCards: cards.map(({ id, name, currentBalance }) => ({
-        id,
-        name,
-        currentBalance,
-      })),
+      creditCardsAvailable,
+      unconfiguredCards: cards
+        .filter(item => !item.creditCard?.configured)
+        .map(({ id, name, currentBalance }) => ({ id, name, currentBalance })),
     },
-    totals: { assets: accountsBalance + receivables, liabilities: 0 },
-    netWorth: accountsBalance + receivables,
+    totals: { assets: accountsBalance + receivables, liabilities: creditCardsDebt },
+    netWorth: accountsBalance + receivables - creditCardsDebt,
   }
 }
 
@@ -145,12 +185,33 @@ const NEGATIVE = scenario(
   [],
 )
 
+/** Configured cards: one with installments, one over its limit, one with money in favour; one without a limit. */
+const CARDS = scenario(
+  [
+    account('c1', 'Ahorros Bancolombia', 'SAVINGS_ACCOUNT', 14_810_463.22),
+    account('c2', 'Nequi', 'DIGITAL_WALLET', 1_968.34),
+    card('c3', 'TC Davivienda', -4_670_990, 11_500_000, {
+      activePlans: 2,
+      remainingInstallmentPrincipal: 1_250_400,
+    }),
+    card('c4', 'TC VISA Clásica', -4_539_024, 4_300_000, {
+      activePlans: 1,
+      remainingInstallmentPrincipal: 840_055.05,
+    }),
+    card('c5', 'TC Nu', 35_000, 2_000_000),
+    card('c6', 'TC Falabella', -120_000, null),
+  ],
+  [loan('d1', 'Yeison Soto', 4_000_000, 1_500_000)],
+  [goal('d2', 'Viaje internacional', 1_200_000)],
+)
+
 const EMPTY = scenario([], [], [])
 
 const SCENARIOS = {
   typical: TYPICAL,
   many: MANY,
   negative: NEGATIVE,
+  cards: CARDS,
   empty: EMPTY,
   netWorthFailed: { ...TYPICAL, netWorth: failed },
   listsFailed: { ...TYPICAL, accounts: failed, loans: failed, goals: failed },
