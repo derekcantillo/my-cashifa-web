@@ -135,7 +135,8 @@
     "installmentsGroup": "Cuotas de tarjeta",
     "installmentName": "{{name}} · cuota {{number}}/{{total}}",
     "installmentDue": "{{card}} · vence el {{date}}",
-    "estimatedInterest": "interés estimado {{amount}} (solo informativo)"
+    "estimatedInterest": "interés estimado {{amount}} (solo informativo)",
+    "installmentsError": "No pudimos cargar las cuotas de tarjeta."
   },
   "breakdown": {
     "title": "Por categoría",

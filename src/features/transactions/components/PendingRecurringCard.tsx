@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Card, CardHeader, SectionError, Skeleton } from '@/components/ui'
+import { Button, Card, CardHeader, InlineError, SectionError, Skeleton } from '@/components/ui'
 import { planErrorMessages } from '@/features/installments/lib/planView'
 import {
   useApiErrorMessages,
@@ -37,7 +37,9 @@ export function PendingRecurringCard({ periodId, className }: PendingRecurringCa
   const generic = useApiErrorMessages()
   const pushToast = useToastStore(state => state.push)
 
-  const isError = recurring.isError || installments.isError
+  // The installments can fail alone (e.g. a backend without installment plans): the
+  // recurring expenses still show, with a retry for the installments.
+  const isError = recurring.isError
   const isPending = recurring.isPending || installments.isPending
   const expenses = recurring.data ?? []
   const dueInstallments = installments.data ?? []
@@ -73,13 +75,7 @@ export function PendingRecurringCard({ periodId, className }: PendingRecurringCa
       />
 
       {isError ? (
-        <SectionError
-          onRetry={() => {
-            void recurring.refetch()
-            void installments.refetch()
-          }}
-          className="mt-4"
-        />
+        <SectionError onRetry={() => void recurring.refetch()} className="mt-4" />
       ) : isPending ? (
         <ul aria-busy className="mt-2 divide-y divide-line">
           {[0, 1, 2].map(index => (
@@ -92,7 +88,7 @@ export function PendingRecurringCard({ periodId, className }: PendingRecurringCa
             </li>
           ))}
         </ul>
-      ) : expenses.length === 0 && dueInstallments.length === 0 ? (
+      ) : expenses.length === 0 && dueInstallments.length === 0 && !installments.isError ? (
         <p className="mt-3 text-body text-ink-muted">{t('pending.upToDate')}</p>
       ) : (
         <div className="mt-2 space-y-4">
@@ -114,6 +110,12 @@ export function PendingRecurringCard({ periodId, className }: PendingRecurringCa
                 />
               ))}
             </PendingGroup>
+          )}
+          {installments.isError && (
+            <div className="pt-2">
+              <p className="text-body-sm text-ink-muted">{t('pending.installmentsError')}</p>
+              <InlineError onRetry={() => void installments.refetch()} />
+            </div>
           )}
           {registerAllError && (
             <p role="alert" className="text-body-sm text-negative">

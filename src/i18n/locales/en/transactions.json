@@ -135,7 +135,8 @@
     "installmentsGroup": "Card installments",
     "installmentName": "{{name}} · installment {{number}}/{{total}}",
     "installmentDue": "{{card}} · due {{date}}",
-    "estimatedInterest": "estimated interest {{amount}} (just a reference)"
+    "estimatedInterest": "estimated interest {{amount}} (just a reference)",
+    "installmentsError": "We couldn't load the card installments."
   },
   "breakdown": {
     "title": "By category",
