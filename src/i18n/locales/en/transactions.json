@@ -126,7 +126,15 @@
     "due": "due on day {{day}}",
     "register": "Log",
     "registerLabel": "Log {{name}}",
-    "upToDate": "All caught up"
+    "upToDate": "All caught up",
+    "registerAll": "Log all",
+    "installmentsRegistered_one": "{{count}} installment logged as an expense",
+    "installmentsRegistered_other": "{{count}} installments logged as expenses",
+    "recurringGroup": "Recurring expenses",
+    "installmentsGroup": "Card installments",
+    "installmentName": "{{name}} · installment {{number}}/{{total}}",
+    "installmentDue": "{{card}} · due {{date}}",
+    "estimatedInterest": "estimated interest {{amount}} (just a reference)"
   },
   "breakdown": {
     "title": "By category",

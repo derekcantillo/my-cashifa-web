@@ -126,7 +126,15 @@
     "due": "vence el día {{day}}",
     "register": "Registrar",
     "registerLabel": "Registrar {{name}}",
-    "upToDate": "Todo al día"
+    "upToDate": "Todo al día",
+    "registerAll": "Registrar todas",
+    "installmentsRegistered_one": "{{count}} cuota registrada como gasto",
+    "installmentsRegistered_other": "{{count}} cuotas registradas como gasto",
+    "recurringGroup": "Gastos fijos",
+    "installmentsGroup": "Cuotas de tarjeta",
+    "installmentName": "{{name}} · cuota {{number}}/{{total}}",
+    "installmentDue": "{{card}} · vence el {{date}}",
+    "estimatedInterest": "interés estimado {{amount}} (solo informativo)"
   },
   "breakdown": {
     "title": "Por categoría",
