@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { InlineError, Skeleton } from '@/components/ui'
+import { Button, InlineError, Input, Skeleton } from '@/components/ui'
 import { useBudgetRules, useFormatters, useUpdateBudgetRules } from '@/hooks'
 import { CATEGORY_META } from '@/lib/categoryMeta'
 import { cn } from '@/lib/cn'
@@ -83,7 +83,7 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
 
   return (
     <form noValidate onSubmit={onSubmit}>
-      <ul className="divide-y divide-border">
+      <ul className="divide-y divide-line">
         {CATEGORIES.map(category => {
           const meta = CATEGORY_META[category]
           const Icon = meta.icon
@@ -91,33 +91,29 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
           const invalid = !isValidPercentage(draft[category])
           return (
             <li key={category} className="flex items-center gap-3 py-2.5">
-              <Icon className="size-4 shrink-0 text-ink-muted" aria-hidden />
-              <label htmlFor={inputId} className="flex-1 text-sm">
+              <Icon className="size-[18px] shrink-0 text-ink-muted" aria-hidden />
+              <label htmlFor={inputId} className="flex-1 text-body text-ink">
                 {t(meta.translationKey)}
               </label>
               {invalid && (
-                <span id={`${inputId}-error`} className="text-xs text-danger">
+                <span id={`${inputId}-error`} className="text-body-sm text-negative">
                   {t('settings:rules.invalid')}
                 </span>
               )}
               <div className="flex items-center gap-1.5">
-                <input
+                <Input
                   id={inputId}
-                  type="text"
                   inputMode="decimal"
                   autoComplete="off"
                   value={draft[category]}
                   onChange={event =>
                     setDraft(current => ({ ...current, [category]: event.target.value }))
                   }
-                  aria-invalid={invalid || undefined}
+                  invalid={invalid}
                   aria-describedby={invalid ? `${inputId}-error` : undefined}
-                  className={cn(
-                    'w-16 rounded-lg border bg-transparent px-2 py-1.5 text-right text-sm tabular-nums outline-none transition focus:ring-2 focus:ring-brand/30',
-                    invalid ? 'border-danger' : 'border-border focus:border-brand',
-                  )}
+                  className="h-9 w-20 text-right tabular-nums"
                 />
-                <span className="text-sm text-ink-muted" aria-hidden>
+                <span className="text-body-sm text-ink-muted" aria-hidden>
                   %
                 </span>
               </div>
@@ -126,24 +122,23 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
         })}
       </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-4">
         <p
           aria-live="polite"
-          className={cn('text-sm tabular-nums', overLimit ? 'text-danger' : 'text-ink-muted')}
+          className={cn(
+            'text-body-sm tabular-nums',
+            overLimit ? 'text-negative' : 'text-ink-muted',
+          )}
         >
           {t('settings:rules.total', { total: percent.format(total / 100) })}
           {overLimit && <> · {t('settings:rules.over')}</>}
         </p>
-        <button
-          type="submit"
-          disabled={!allValid || updateRules.isPending}
-          className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {updateRules.isPending ? t('common:common.saving') : t('settings:rules.save')}
-        </button>
+        <Button type="submit" size="sm" disabled={!allValid} loading={updateRules.isPending}>
+          {t('settings:rules.save')}
+        </Button>
       </div>
       {updateRules.isError && (
-        <p role="alert" className="pb-4 text-sm text-danger">
+        <p role="alert" className="pb-4 text-body-sm text-negative">
           {t('settings:rules.saveError')}
         </p>
       )}

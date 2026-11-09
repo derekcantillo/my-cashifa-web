@@ -55,7 +55,7 @@ export function ProductsSection() {
       ) : groups.length === 0 ? (
         <p className="py-6 text-ink-muted">{t('products.empty')}</p>
       ) : (
-        <div className="divide-y divide-border">
+        <div className="divide-y divide-line">
           {plans.isError && (
             <div className="py-3">
               <InlineError onRetry={() => void plans.refetch()} />
@@ -70,7 +70,7 @@ export function ProductsSection() {
               {group.accounts.length === 0 ? (
                 <p className="py-3 text-body-sm text-ink-subtle">{t('products.noProducts')}</p>
               ) : (
-                <ul className="divide-y divide-border">
+                <ul className="divide-y divide-line">
                   {group.accounts.map(account => (
                     <ProductRow
                       key={account.id}

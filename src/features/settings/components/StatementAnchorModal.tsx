@@ -480,7 +480,7 @@ function History({ account }: { account: Account }) {
       ) : history.data.length === 0 ? (
         <p className="text-body-sm text-ink-subtle">{t('anchor.historyEmpty')}</p>
       ) : (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-line">
           {history.data.map(item => (
             <li key={item.id} className="flex items-center gap-3 py-3">
               <div className="min-w-0 flex-1">

@@ -1,15 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMemo, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 
 import {
+  AmountField,
+  Button,
   CategoryPicker,
-  DeleteConfirmation,
+  ConfirmDeleteDialog,
   errorProps,
   Field,
-  inputClassName,
+  Input,
+  ModalFooter,
+  useModalClose,
+  useModalUnsavedChanges,
 } from '@/components/ui'
 import {
   useCreateRecurringExpense,
@@ -57,6 +62,8 @@ function createSchema(locale: string) {
 
 type FormValues = z.infer<ReturnType<typeof createSchema>>
 
+const RECURRING_FORM_ID = 'recurring-expense-form'
+
 interface RecurringExpenseFormProps {
   expense?: RecurringExpense
   onDone: () => void
@@ -69,13 +76,15 @@ export function RecurringExpenseForm({ expense, onDone }: RecurringExpenseFormPr
   const update = useUpdateRecurringExpense()
   const remove = useDeleteRecurringExpense()
   const pushToast = useToastStore(state => state.push)
+  const requestClose = useModalClose()
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const schema = useMemo(() => createSchema(locale), [locale])
 
   const {
     register,
+    control,
     handleSubmit,
-    formState: { errors, dirtyFields, isSubmitting },
+    formState: { errors, dirtyFields, isDirty, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: expense
@@ -87,6 +96,7 @@ export function RecurringExpenseForm({ expense, onDone }: RecurringExpenseFormPr
         }
       : { name: '', estimatedAmount: '', dayOfMonth: '' },
   })
+  useModalUnsavedChanges(isDirty && !isSubmitting)
 
   const onSubmit = async (values: FormValues) => {
     const estimatedAmount = parseAmountInput(values.estimatedAmount, locale)
@@ -132,93 +142,107 @@ export function RecurringExpenseForm({ expense, onDone }: RecurringExpenseFormPr
   const isBusy = isSubmitting || remove.isPending
 
   return (
-    <form
-      noValidate
-      onSubmit={event => void handleSubmit(onSubmit)(event).catch(() => undefined)}
-      className="space-y-5"
-    >
-      <Field id="recurring-name" label={t('recurring.name')} error={nameError}>
-        <input
-          id="recurring-name"
-          type="text"
-          autoComplete="off"
-          placeholder={t('recurring.namePlaceholder')}
-          className={inputClassName(nameError)}
-          {...errorProps('recurring-name', nameError)}
-          {...register('name')}
-        />
-      </Field>
-
-      <CategoryPicker
-        id="recurring-category"
-        legend={t('recurring.category')}
-        registration={register('category')}
-        error={categoryError}
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="recurring-amount" label={t('recurring.estimatedAmount')} error={amountError}>
-          <input
-            id="recurring-amount"
-            type="text"
-            inputMode="decimal"
+    <>
+      <form
+        id={RECURRING_FORM_ID}
+        noValidate
+        onSubmit={event => void handleSubmit(onSubmit)(event).catch(() => undefined)}
+        className="space-y-5"
+      >
+        <Field id="recurring-name" label={t('recurring.name')} error={nameError}>
+          <Input
+            id="recurring-name"
             autoComplete="off"
-            placeholder="0"
-            className={inputClassName(amountError)}
-            {...errorProps('recurring-amount', amountError)}
-            {...register('estimatedAmount')}
+            placeholder={t('recurring.namePlaceholder')}
+            invalid={Boolean(nameError)}
+            {...errorProps('recurring-name', nameError)}
+            {...register('name')}
           />
         </Field>
-        <Field id="recurring-day" label={t('recurring.dayOfMonth')} error={dayError}>
-          <input
-            id="recurring-day"
-            type="number"
-            min={1}
-            max={31}
-            step={1}
-            inputMode="numeric"
-            className={inputClassName(dayError)}
-            {...errorProps('recurring-day', dayError)}
-            {...register('dayOfMonth')}
-          />
-        </Field>
-      </div>
 
-      {mutation.isError && (
-        <p role="alert" className="text-sm text-danger">
-          {t('recurring.saveError')}
-        </p>
-      )}
+        <CategoryPicker
+          id="recurring-category"
+          legend={t('recurring.category')}
+          registration={register('category')}
+          error={categoryError}
+        />
 
-      {confirmingDelete ? (
-        <DeleteConfirmation
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="recurring-amount" label={t('recurring.estimatedAmount')} error={amountError}>
+            <Controller
+              control={control}
+              name="estimatedAmount"
+              render={({ field }) => (
+                <AmountField
+                  id="recurring-amount"
+                  ref={field.ref}
+                  name={field.name}
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder="0"
+                  invalid={Boolean(amountError)}
+                  {...errorProps('recurring-amount', amountError)}
+                />
+              )}
+            />
+          </Field>
+          <Field id="recurring-day" label={t('recurring.dayOfMonth')} error={dayError}>
+            <Input
+              id="recurring-day"
+              type="number"
+              min={1}
+              max={31}
+              step={1}
+              inputMode="numeric"
+              invalid={Boolean(dayError)}
+              {...errorProps('recurring-day', dayError)}
+              {...register('dayOfMonth')}
+            />
+          </Field>
+        </div>
+
+        {mutation.isError && (
+          <p
+            role="alert"
+            className="rounded-sm bg-negative-soft px-3 py-2.5 text-body-sm text-negative"
+          >
+            {t('recurring.saveError')}
+          </p>
+        )}
+      </form>
+
+      <ModalFooter>
+        {expense && (
+          <Button
+            variant="danger-ghost"
+            className="-ml-2"
+            onClick={() => setConfirmingDelete(true)}
+            disabled={isBusy}
+          >
+            {t('common:common.delete')}
+          </Button>
+        )}
+        <Button variant="ghost" className="ml-auto" onClick={requestClose} disabled={isBusy}>
+          {t('common:common.cancel')}
+        </Button>
+        <Button type="submit" form={RECURRING_FORM_ID} loading={isSubmitting}>
+          {t('common:common.save')}
+        </Button>
+      </ModalFooter>
+
+      {confirmingDelete && expense && (
+        <ConfirmDeleteDialog
           title={t('recurring.deleteConfirm')}
+          confirmLabel={t('common:common.delete')}
           isPending={remove.isPending}
           error={remove.isError ? t('recurring.deleteError') : null}
           onConfirm={() => void onDelete().catch(() => undefined)}
           onCancel={() => setConfirmingDelete(false)}
-        />
-      ) : (
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
-          {expense && (
-            <button
-              type="button"
-              onClick={() => setConfirmingDelete(true)}
-              disabled={isBusy}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-danger transition-colors hover:bg-danger/10 disabled:opacity-60 sm:-ml-3"
-            >
-              {t('common:common.delete')}
-            </button>
-          )}
-          <button
-            type="submit"
-            disabled={isBusy}
-            className="rounded-lg bg-brand px-6 py-2.5 text-sm font-medium text-on-brand transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto"
-          >
-            {isSubmitting ? t('common:common.saving') : t('common:common.save')}
-          </button>
-        </div>
+        >
+          <p>{t('recurring.deleteHint', { name: expense.name })}</p>
+        </ConfirmDeleteDialog>
       )}
-    </form>
+    </>
   )
 }

@@ -1,14 +1,18 @@
+import { Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
+
+import { Button, Card } from '@/components/ui'
 
 interface SettingsSectionProps {
   id: string
   title: string
-  description?: string
+  description?: ReactNode
   /** Action shown next to the title (e.g. "+ Agregar"). */
   action?: ReactNode
   children: ReactNode
 }
 
+/** One block of Ajustes: heading and description on the page, the content in a raised card. */
 export function SettingsSection({
   id,
   title,
@@ -17,32 +21,29 @@ export function SettingsSection({
   children,
 }: SettingsSectionProps) {
   return (
-    <section aria-labelledby={id} className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h2 id={id} className="text-lg font-semibold">
+    <section aria-labelledby={id} className="scroll-mt-24 space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div className="min-w-0 space-y-1">
+          <h2 id={id} className="text-title text-ink">
             {title}
           </h2>
-          {description && <p className="max-w-xl text-sm text-ink-muted">{description}</p>}
+          {description && (
+            <p className="max-w-xl text-body-sm text-ink-muted text-pretty">{description}</p>
+          )}
         </div>
         {action}
       </div>
-      <div className="rounded-2xl border border-border bg-surface-elevated px-6 py-2">
+      <Card padding="none" className="px-6 py-2">
         {children}
-      </div>
+      </Card>
     </section>
   )
 }
 
 export function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-brand transition-colors hover:bg-brand/10 sm:-mr-3"
-    >
-      <span aria-hidden>+</span>
+    <Button variant="ghost" size="sm" icon={Plus} onClick={onClick} className="sm:-mr-3.5">
       {label}
-    </button>
+    </Button>
   )
 }

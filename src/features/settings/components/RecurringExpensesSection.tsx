@@ -1,6 +1,7 @@
+import { CalendarClock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { InlineError, Skeleton } from '@/components/ui'
+import { EmptyState, InlineError, Skeleton } from '@/components/ui'
 import { useRecurringExpenses } from '@/hooks'
 import { useRecurringExpenseModalStore } from '@/store/recurringExpenseModalStore'
 
@@ -16,6 +17,7 @@ export function RecurringExpensesSection() {
     <SettingsSection
       id="recurring-title"
       title={t('recurring.title')}
+      description={t('recurring.description')}
       action={<AddButton label={t('recurring.add')} onClick={() => openModal('create')} />}
     >
       {isError ? (
@@ -28,9 +30,9 @@ export function RecurringExpensesSection() {
           <Skeleton className="h-5 w-4/5" />
         </div>
       ) : data.length === 0 ? (
-        <p className="py-6 text-ink-muted">{t('recurring.empty')}</p>
+        <EmptyState size="sm" icon={CalendarClock} title={t('recurring.empty')} />
       ) : (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-line">
           {[...data]
             .sort((a, b) => a.dayOfMonth - b.dayOfMonth)
             .map(expense => (

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { InlineError, Skeleton } from '@/components/ui'
+import { Button, InlineError, Skeleton } from '@/components/ui'
 import { useFormatters, useSettings, useUpdateSettings } from '@/hooks'
 import { useToastStore } from '@/store/toastStore'
 
@@ -60,24 +60,19 @@ function SavingsTargetForm({ saved }: { saved: number }) {
           onChange={event => setValue(Number(event.target.value))}
           aria-label={t('settings:savings.label')}
           aria-valuetext={percent.format(value / 100)}
-          className="flex-1 accent-brand"
+          className="h-2 flex-1 cursor-pointer accent-accent"
         />
-        <output className="w-14 text-right text-lg font-semibold tabular-nums">
+        <output className="w-14 text-right text-title text-ink tabular-nums">
           {percent.format(value / 100)}
         </output>
         {changed && (
-          <button
-            type="button"
-            onClick={save}
-            disabled={updateSettings.isPending}
-            className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand transition-colors hover:bg-brand-hover disabled:opacity-60"
-          >
-            {updateSettings.isPending ? t('common:common.saving') : t('settings:savings.save')}
-          </button>
+          <Button size="sm" onClick={save} loading={updateSettings.isPending}>
+            {t('settings:savings.save')}
+          </Button>
         )}
       </div>
       {updateSettings.isError && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-body-sm text-negative">
           {t('settings:savings.saveError')}
         </p>
       )}

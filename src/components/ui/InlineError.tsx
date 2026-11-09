@@ -8,12 +8,12 @@ export function InlineError({ onRetry }: InlineErrorProps) {
   const { t } = useTranslation()
 
   return (
-    <p role="alert" className="text-sm text-ink-muted">
+    <p role="alert" className="text-body-sm text-ink-muted">
       {t('common.error')}.{' '}
       <button
         type="button"
         onClick={onRetry}
-        className="font-medium text-brand underline-offset-4 hover:underline"
+        className="font-medium text-accent underline-offset-4 hover:underline"
       >
         {t('common.retry')}
       </button>

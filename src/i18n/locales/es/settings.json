@@ -185,7 +185,10 @@
       "amountInvalid": "Escribe un monto válido, por ejemplo 1.200.000",
       "amountPositive": "El monto debe ser mayor que cero",
       "dayInvalid": "Un día entre 1 y 31"
-    }
+    },
+    "description": "Lo que pagas todos los meses. Su monto estimado es el límite de su categoría en el presupuesto.",
+    "inactive": "Pausado",
+    "deleteHint": "Se elimina «{{name}}». Los movimientos que ya registraste con él se conservan."
   },
   "rules": {
     "title": "Reglas de presupuesto",
@@ -338,5 +341,6 @@
         "settleBeforeStart": "No puede ser anterior a la compra"
       }
     }
-  }
+  },
+  "description": "Tus productos, gastos fijos y reglas. Los cálculos los hace el servidor; aquí solo cambias los datos de los que parten."
 }

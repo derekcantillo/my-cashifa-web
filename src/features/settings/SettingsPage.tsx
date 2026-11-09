@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
+import { PageHeader } from '@/components/ui'
+
 import { BudgetRulesSection } from './components/BudgetRulesSection'
 import { ProductsSection } from './components/ProductsSection'
 import { RecurringExpensesSection } from './components/RecurringExpensesSection'
@@ -10,7 +12,7 @@ export function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-12">
-      <h1 className="text-2xl font-semibold">{t('title')}</h1>
+      <PageHeader title={t('title')} description={t('description')} />
       <ProductsSection />
       <RecurringExpensesSection />
       <BudgetRulesSection />
