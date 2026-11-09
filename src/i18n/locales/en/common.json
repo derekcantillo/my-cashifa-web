@@ -25,7 +25,8 @@
     "alertsUnread_one": "Alerts: {{count}} unread",
     "alertsUnread_other": "Alerts: {{count}} unread",
     "logout": "Log out",
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "assistant": "Open CashifAI"
   },
   "theme": {
     "label": "Theme",

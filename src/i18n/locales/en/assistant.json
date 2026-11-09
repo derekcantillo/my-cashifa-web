@@ -31,5 +31,50 @@
     "overLimit": "{{name}} is {{amount}} over its limit.",
     "emptyTitle": "No data for your score yet",
     "emptyBody": "The thermometer uses closed periods (payday to payday). It still needs:"
+  },
+  "chat": {
+    "readOnly": "Read-only",
+    "new": "New conversation",
+    "close": "Close CashifAI",
+    "intro": "Ask about your accounts, spending, budget, goals or the thermometer. It only reads your data: it never logs or changes anything.",
+    "suggestions": {
+      "spending": "What did I spend the most on this period?",
+      "budget": "How am I doing with the budget?",
+      "health": "What is pulling my thermometer down?"
+    },
+    "thinking": "Checking your data…",
+    "inputLabel": "Your question",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "unverifiedFigure": "Unverified figure",
+    "notices": {
+      "unverified_one": "{{count}} figure couldn't be checked against your data (marked). Review it before relying on it.",
+      "unverified_other": "{{count}} figures couldn't be checked against your data (marked). Review them before relying on them.",
+      "refused": "CashifAI didn't answer this question. Try rewording it.",
+      "truncated": "The answer was cut short.",
+      "toolLimit": "It needed too many lookups to answer. Try a more specific question (one account, one period)."
+    },
+    "errors": {
+      "monthCap": "CashifAI reached this month's spending cap. It resets on {{date}}.",
+      "dayCap": "CashifAI reached today's spending cap. It resets tomorrow.",
+      "rateLimit": "Too many questions in a row. Wait a minute and send it again.",
+      "notConfigured": "CashifAI isn't set up on the server (the model key is missing).",
+      "unavailable": "The AI isn't available right now. The thermometer and the rest of the app still work.",
+      "tooLong": "This conversation reached its limit. Your question starts a new one when you send it.",
+      "expired": "This conversation expired. Your question starts a new one when you send it.",
+      "offline": "Can't reach the server. Check your connection and send it again.",
+      "unknown": "Something went wrong. Send the question again."
+    }
+  },
+  "usage": {
+    "month_one": "This month: {{spent}} of {{budget}} · {{count}} call",
+    "month_other": "This month: {{spent}} of {{budget}} · {{count}} calls",
+    "error": "Couldn't read CashifAI's spending.",
+    "states": {
+      "warning": "Over 80% of the cap.",
+      "blocked": "Cap reached: CashifAI answers again once it resets (the monthly one on {{date}}).",
+      "off": "CashifAI isn't set up on the server.",
+      "fake": "Test mode: simulated answers, no cost."
+    }
   }
 }

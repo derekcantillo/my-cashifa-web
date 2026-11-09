@@ -25,7 +25,8 @@
     "alertsUnread_one": "Alertas: {{count}} sin leer",
     "alertsUnread_other": "Alertas: {{count}} sin leer",
     "logout": "Cerrar sesión",
-    "clearSearch": "Borrar búsqueda"
+    "clearSearch": "Borrar búsqueda",
+    "assistant": "Abrir CashifAI"
   },
   "theme": {
     "label": "Tema",

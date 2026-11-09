@@ -2,13 +2,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { assistantRepository } from '@/api/assistant'
 import { queryKeys } from '@/lib/queryKeys'
+
+import { skipUnless } from './skipUnless'
 import type { AssistantContext, AssistantUsage } from '@/types'
 
 /** The thermometer of the window ending with `periodId` (computed by the backend). */
 export function useHealthScore(periodId: string | undefined) {
   return useQuery({
     queryKey: queryKeys.assistant.healthScore(periodId),
-    queryFn: () => assistantRepository.healthScore(periodId),
+    // Waits for the period: one request, not one without it and another with it.
+    queryFn: skipUnless(periodId, id => assistantRepository.healthScore(id)),
     // /assistant allows 10 requests a minute: no refetch on every focus.
     refetchOnWindowFocus: false,
     retry: 1,

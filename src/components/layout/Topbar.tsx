@@ -1,4 +1,4 @@
-import { Bell, Menu, Plus } from 'lucide-react'
+import { Bell, Menu, Plus, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { Button, IconButton, iconButtonClassName } from '@/components/ui'
 import { useUnreadAlertsCount } from '@/hooks'
 import { cn } from '@/lib/cn'
+import { useAssistantPanelStore } from '@/store/assistantPanelStore'
 import { ROUTES } from '@/lib/routes'
 
 import { PAGE_GUTTER } from './PageContainer'
@@ -35,6 +36,8 @@ export function Topbar({ navOpen, onOpenNav, onRegisterExpense }: TopbarProps) {
   // `undefined` while loading: no dot until the real count arrives.
   const { data: unreadAlerts = 0 } = useUnreadAlertsCount()
   const hasUnreadAlerts = unreadAlerts > 0
+  const assistantOpen = useAssistantPanelStore(state => state.open)
+  const toggleAssistant = useAssistantPanelStore(state => state.toggle)
 
   return (
     // Hairline only once content scrolls under it; no blur, just the canvas.
@@ -57,6 +60,15 @@ export function Topbar({ navOpen, onOpenNav, onRegisterExpense }: TopbarProps) {
         <PeriodSelector />
 
         <div className="ml-auto flex items-center gap-2">
+          <IconButton
+            // Ids shared with the panel (features/assistant): focus returns here on close.
+            id="assistant-toggle"
+            label={t('actions.assistant')}
+            icon={Sparkles}
+            aria-expanded={assistantOpen}
+            aria-controls="assistant-panel"
+            onClick={toggleAssistant}
+          />
           <Link
             to={ROUTES.alerts}
             aria-label={

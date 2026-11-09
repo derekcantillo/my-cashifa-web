@@ -31,5 +31,50 @@
     "overLimit": "{{name}} está {{amount}} por encima del cupo.",
     "emptyTitle": "Todavía no hay datos para tu nota",
     "emptyBody": "El termómetro se calcula con los períodos cerrados (de salario a salario). Le falta:"
+  },
+  "chat": {
+    "readOnly": "Solo lectura",
+    "new": "Nueva conversación",
+    "close": "Cerrar CashifAI",
+    "intro": "Pregúntale por tus cuentas, gastos, presupuesto, metas o el termómetro. Solo lee tus datos: no registra ni cambia nada.",
+    "suggestions": {
+      "spending": "¿En qué gasté más este período?",
+      "budget": "¿Cómo voy con el presupuesto?",
+      "health": "¿Qué está bajando mi termómetro?"
+    },
+    "thinking": "Consultando tus datos…",
+    "inputLabel": "Tu pregunta",
+    "placeholder": "Escribe tu pregunta…",
+    "send": "Enviar",
+    "unverifiedFigure": "Cifra no verificada",
+    "notices": {
+      "unverified_one": "Hay {{count}} cifra que no se pudo comprobar con tus datos (marcada). Revísala antes de usarla.",
+      "unverified_other": "Hay {{count}} cifras que no se pudieron comprobar con tus datos (marcadas). Revísalas antes de usarlas.",
+      "refused": "CashifAI no respondió esta pregunta. Prueba a reformularla.",
+      "truncated": "La respuesta quedó incompleta.",
+      "toolLimit": "Necesitó demasiadas consultas para responder. Prueba con una pregunta más concreta (una cuenta, un período)."
+    },
+    "errors": {
+      "monthCap": "Llegaste al tope de gasto de CashifAI de este mes. Se reinicia el {{date}}.",
+      "dayCap": "Llegaste al tope de gasto de CashifAI de hoy. Se reinicia mañana.",
+      "rateLimit": "Demasiadas preguntas seguidas. Espera un minuto y vuelve a enviar.",
+      "notConfigured": "CashifAI no está configurado en el servidor (falta la clave del modelo).",
+      "unavailable": "La IA no está disponible ahora. El termómetro y el resto de la app siguen funcionando.",
+      "tooLong": "Esta conversación llegó a su límite. Tu pregunta abre una conversación nueva al enviarla.",
+      "expired": "Esta conversación ya expiró. Tu pregunta abre una conversación nueva al enviarla.",
+      "offline": "Sin conexión con el servidor. Revisa tu conexión y vuelve a enviar.",
+      "unknown": "Algo salió mal. Vuelve a enviar la pregunta."
+    }
+  },
+  "usage": {
+    "month_one": "Este mes: {{spent}} de {{budget}} · {{count}} consulta",
+    "month_other": "Este mes: {{spent}} de {{budget}} · {{count}} consultas",
+    "error": "No se pudo leer el gasto de CashifAI.",
+    "states": {
+      "warning": "Vas por encima del 80 % del tope.",
+      "blocked": "Tope alcanzado: CashifAI vuelve a responder cuando se reinicie (el mensual, el {{date}}).",
+      "off": "CashifAI no está configurado en el servidor.",
+      "fake": "Modo de prueba: respuestas simuladas, sin costo."
+    }
   }
 }

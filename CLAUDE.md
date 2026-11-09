@@ -22,4 +22,5 @@ Archivos, código y comentarios en inglés; explicaciones a Derek en español. C
 ## Estado (2026-11-08)
 - Rediseño bloques 0–7, Ajustes, Presupuesto, Mis productos, tarjetas, transferencias y planes de cuotas hechos (detalle en `docs/history.md`).
 - **Paso 5 del backend (cuotas): confirmar que esté desplegado** — la web ya lo usa; desplegar el backend antes que esta web.
-- Pendiente: humo de cuotas y Presupuesto; `DEBTS_IMPLEMENTED = false` hasta fase 2; quitar `DeleteConfirmation` e `inputClassName`. Falta en la web: termómetro y panel del asistente (fase 1 del backend).
+- Asistente fase 1 (`features/assistant`): "Termómetro" en Inicio y panel CashifAI de solo lectura (Topbar). Depende de desplegar `/assistant` en el backend. `/assistant` admite 10 req/min: sin refetch al enfocar. Probar contra la copia solo con `ASSISTANT_LLM=fake ANTHROPIC_API_KEY= pnpm e2e:copy`.
+- Pendiente: humo de cuotas, Presupuesto y asistente; `DEBTS_IMPLEMENTED = false` hasta fase 2; quitar `DeleteConfirmation` e `inputClassName`.
