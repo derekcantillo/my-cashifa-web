@@ -33,3 +33,8 @@ dist-ssr
 
 
 DESIGN_PRINCIPLES.md
+# Playwright (results, traces, screenshots and the HTML report)
+/e2e/.results
+/e2e/.report
+/playwright-report
+/test-results

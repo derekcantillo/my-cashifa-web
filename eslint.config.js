@@ -7,7 +7,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'e2e/.results', 'e2e/.report']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -36,6 +36,15 @@ export default defineConfig([
           ],
         },
       ],
+    },
+  },
+  {
+    // Playwright: fixtures take `{}` and a `use` callback that isn't a React hook.
+    files: ['e2e/**/*.ts', 'playwright.config.ts'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+    rules: {
+      'no-empty-pattern': 'off',
+      'react-hooks/rules-of-hooks': 'off',
     },
   },
   // Must stay last: disables every rule that conflicts with Prettier.
