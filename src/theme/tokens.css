@@ -73,20 +73,6 @@
   /* Backdrop behind modals/drawers — always used with opacity (`bg-overlay/40`). */
   --color-overlay: #0b0e0c;
 
-  /*
-   * ---- Legacy aliases (pre-redesign names) ----
-   * Kept so the screens built before the redesign keep rendering with the new palette.
-   * Do not use in new code; remove once every screen is migrated.
-   * Note: the old `surface` meant the page background — that is `canvas` now.
-   */
-  --color-surface-elevated: var(--color-surface-raised);
-  --color-border: var(--color-line);
-  --color-brand: var(--color-accent);
-  --color-brand-hover: var(--color-accent-hover);
-  --color-on-brand: var(--color-accent-ink);
-  --color-success: var(--color-positive);
-  --color-danger: var(--color-negative);
-
   /* ---- Typography ---- */
   --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;

@@ -28,6 +28,7 @@ import { useTheme } from '@/theme'
 
 import { AlertsShowcase } from './AlertsShowcase'
 import { NetWorthShowcase } from './NetWorthShowcase'
+import { SettingsShowcase } from './SettingsShowcase'
 
 /** Dev-only copy, kept out of the production locale files. */
 const COPY = {
@@ -41,6 +42,9 @@ const COPY = {
     primitives: 'Primitivos',
     composition: 'Composición',
     netWorth: 'Patrimonio neto',
+    settings: 'Ajustes, clave y presupuesto',
+    settingsNote:
+      'Piezas nuevas de Ajustes, el Setup de la API Key y Presupuesto, con datos simulados (sin requests).',
     netWorthNote:
       'Pantalla real con estados simulados (sin requests). Las cifras se calculan con las fórmulas del backend.',
     netWorthScenarios: {
@@ -97,6 +101,9 @@ const COPY = {
     primitives: 'Primitives',
     composition: 'Composition',
     netWorth: 'Net worth',
+    settings: 'Settings, key and budget',
+    settingsNote:
+      'New pieces from Settings, the API key setup and Budget, over mock data (no requests).',
     netWorthNote:
       'The real screen over mock states (no requests). Figures use the backend formulas.',
     netWorthScenarios: {
@@ -522,6 +529,12 @@ export function DesignShowcasePage() {
         <Section title={copy.netWorth}>
           <p className="text-body-sm text-ink-muted">{copy.netWorthNote}</p>
           <NetWorthShowcase labels={copy.netWorthScenarios} />
+        </Section>
+
+        {/* ---------- Settings, API key, budget ---------- */}
+        <Section title={copy.settings}>
+          <p className="text-body-sm text-ink-muted">{copy.settingsNote}</p>
+          <SettingsShowcase />
         </Section>
 
         {/* ---------- Alerts ---------- */}
