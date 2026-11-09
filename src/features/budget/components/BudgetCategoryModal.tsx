@@ -158,7 +158,8 @@ export function BudgetCategoryModal({
       </div>
     )
     footer = (
-      <Button className="ml-auto" onClick={onClose}>
+      // Keyed per step: a fresh button, not the previous step's one fading in from disabled.
+      <Button key="done" className="ml-auto" onClick={onClose}>
         {t('edit.done')}
       </Button>
     )
@@ -185,7 +186,7 @@ export function BudgetCategoryModal({
         <Button variant="ghost" className="ml-auto" onClick={later} disabled={busy}>
           {t('edit.apply.later')}
         </Button>
-        <Button onClick={applyNow} loading={recalculate.isPending}>
+        <Button key="apply" onClick={applyNow} loading={recalculate.isPending}>
           {t('edit.apply.now')}
         </Button>
       </>
