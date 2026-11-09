@@ -1,10 +1,10 @@
 import axios from 'axios'
 
-import { ROUTES } from '@/lib/routes'
+import { ROUTES, SETUP_REASON_PARAM, SETUP_REASON_REJECTED } from '@/lib/routes'
 
 import { useApiKeyStore } from './apiKeyStore'
 
-const API_KEY_HEADER_NAME = import.meta.env.VITE_API_KEY_HEADER_NAME || 'x-api-key'
+export const API_KEY_HEADER_NAME = import.meta.env.VITE_API_KEY_HEADER_NAME || 'x-api-key'
 
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -23,10 +23,9 @@ apiClient.interceptors.response.use(
   (error: unknown) => {
     if (isUnauthorizedError(error)) {
       useApiKeyStore.getState().clearApiKey()
-      // Already on /setup (e.g. validating a new key): let the screen show the error
-      // instead of reloading the page.
+      // The stored key stopped working mid-session: /setup explains why it's back there.
       if (window.location.pathname !== ROUTES.setup) {
-        window.location.href = ROUTES.setup
+        window.location.href = `${ROUTES.setup}?${SETUP_REASON_PARAM}=${SETUP_REASON_REJECTED}`
       }
     }
     return Promise.reject(error)

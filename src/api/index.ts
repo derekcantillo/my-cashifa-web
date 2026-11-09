@@ -1,3 +1,3 @@
 export { useApiKeyStore } from './apiKeyStore'
-export { validateApiKey } from './auth'
+export { apiHost, checkApiKey } from './auth'
 export { apiClient, isUnauthorizedError } from './client'

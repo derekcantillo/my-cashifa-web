@@ -342,5 +342,12 @@
       }
     }
   },
-  "description": "Tus productos, gastos fijos y reglas. Los cálculos los hace el servidor; aquí solo cambias los datos de los que parten."
+  "description": "Tus productos, gastos fijos y reglas. Los cálculos los hace el servidor; aquí solo cambias los datos de los que parten.",
+  "apiKey": {
+    "title": "Clave de acceso",
+    "description": "La API Key con la que esta web habla con tu servidor.",
+    "stored": "Guardada en este navegador",
+    "server": "Servidor: {{host}}",
+    "change": "Cambiar clave"
+  }
 }

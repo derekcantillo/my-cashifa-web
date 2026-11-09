@@ -342,5 +342,12 @@
       }
     }
   },
-  "description": "Your products, recurring expenses and rules. The server does the math; here you only change what it starts from."
+  "description": "Your products, recurring expenses and rules. The server does the math; here you only change what it starts from.",
+  "apiKey": {
+    "title": "Access key",
+    "description": "The API Key this web app uses to talk to your server.",
+    "stored": "Saved in this browser",
+    "server": "Server: {{host}}",
+    "change": "Change key"
+  }
 }

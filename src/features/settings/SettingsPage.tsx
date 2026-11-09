@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { PageHeader } from '@/components/ui'
 
+import { ApiKeySection } from './components/ApiKeySection'
 import { BudgetRulesSection } from './components/BudgetRulesSection'
 import { ProductsSection } from './components/ProductsSection'
 import { RecurringExpensesSection } from './components/RecurringExpensesSection'
@@ -17,6 +18,7 @@ export function SettingsPage() {
       <RecurringExpensesSection />
       <BudgetRulesSection />
       <SavingsTargetSection />
+      <ApiKeySection />
     </div>
   )
 }

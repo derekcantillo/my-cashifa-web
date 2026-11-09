@@ -16,6 +16,10 @@ export const ROUTES = {
   designShowcase: '/__design',
 } as const
 
+/** Query param `/setup` gets when the server rejected the stored key mid-session. */
+export const SETUP_REASON_PARAM = 'motivo'
+export const SETUP_REASON_REJECTED = 'clave-rechazada'
+
 /** Query param holding the selected goal on the goals screen. */
 export const GOAL_PARAM = 'goal'
 
