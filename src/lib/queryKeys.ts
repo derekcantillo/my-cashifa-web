@@ -62,6 +62,12 @@ export const queryKeys = {
     detail: (id: string | undefined) => ['installmentPlans', 'detail', id] as const,
     pending: (periodId: string | undefined) => ['installmentPlans', 'pending', periodId] as const,
   },
+  assistant: {
+    /** Only the thermometer: it follows the financial data (usage does not). */
+    healthScores: ['assistant', 'healthScore'] as const,
+    healthScore: (periodId: string | undefined) => ['assistant', 'healthScore', periodId] as const,
+    usage: ['assistant', 'usage'] as const,
+  },
   settings: ['settings'] as const,
   netWorth: ['netWorth'] as const,
 }

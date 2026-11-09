@@ -1,0 +1,35 @@
+{
+  "health": {
+    "title": "Thermometer",
+    "confidence": "Confidence {{pct}}",
+    "unavailable": "The thermometer isn't available on the server yet.",
+    "window_one": "Based on {{withData}} of {{count}} closed period.",
+    "window_other": "Based on {{withData}} of {{count}} closed periods.",
+    "bands": {
+      "SOLID": "Solid",
+      "STABLE": "Stable",
+      "FRAGILE": "Fragile",
+      "AT_RISK": "At risk"
+    },
+    "metrics": {
+      "SAVINGS_RATE": "Savings rate",
+      "DEBT_TO_INCOME": "Debt to income",
+      "CREDIT_USE": "Credit use",
+      "CUSHION_MONTHS": "Months of cushion",
+      "BUDGET_COMPLIANCE": "Budget compliance",
+      "FEES_AND_INTEREST": "Interest and fees"
+    },
+    "metricScore": "{{metric}} score",
+    "noData": "No data",
+    "months_one": "{{months}} month",
+    "months_other": "{{months}} months",
+    "raise": "What raises your score",
+    "nextStep": "{{metric}}: reach {{target}}",
+    "points_one": "+{{count}} point",
+    "points_other": "+{{count}} points",
+    "latePayment": "A card was paid below its minimum: the score stays at 49 at most.",
+    "overLimit": "{{name}} is {{amount}} over its limit.",
+    "emptyTitle": "No data for your score yet",
+    "emptyBody": "The thermometer uses closed periods (payday to payday). It still needs:"
+  }
+}

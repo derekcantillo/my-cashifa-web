@@ -19,6 +19,7 @@ const FINANCIAL_KEYS: readonly QueryKey[] = [
   queryKeys.alerts.all,
   queryKeys.accounts.all,
   queryKeys.netWorth,
+  queryKeys.assistant.healthScores,
 ]
 
 /**

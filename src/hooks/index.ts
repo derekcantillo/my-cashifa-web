@@ -1,5 +1,6 @@
 export * from './useAccounts'
 export * from './useAlerts'
+export * from './useAssistant'
 export * from './useBudgetRules'
 export * from './useBudgets'
 export * from './useGoals'

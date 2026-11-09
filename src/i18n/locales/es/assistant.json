@@ -1,0 +1,35 @@
+{
+  "health": {
+    "title": "Termómetro",
+    "confidence": "Confianza {{pct}}",
+    "unavailable": "El termómetro todavía no está disponible en el servidor.",
+    "window_one": "Calculado con {{withData}} de {{count}} período cerrado.",
+    "window_other": "Calculado con {{withData}} de {{count}} períodos cerrados.",
+    "bands": {
+      "SOLID": "Sólido",
+      "STABLE": "Estable",
+      "FRAGILE": "Frágil",
+      "AT_RISK": "En riesgo"
+    },
+    "metrics": {
+      "SAVINGS_RATE": "Tasa de ahorro",
+      "DEBT_TO_INCOME": "Deuda sobre ingreso",
+      "CREDIT_USE": "Uso del cupo",
+      "CUSHION_MONTHS": "Meses de colchón",
+      "BUDGET_COMPLIANCE": "Cumplimiento del presupuesto",
+      "FEES_AND_INTEREST": "Intereses y cargos"
+    },
+    "metricScore": "Puntaje de {{metric}}",
+    "noData": "Sin datos",
+    "months_one": "{{months}} mes",
+    "months_other": "{{months}} meses",
+    "raise": "Qué sube tu nota",
+    "nextStep": "{{metric}}: llegar a {{target}}",
+    "points_one": "+{{count}} punto",
+    "points_other": "+{{count}} puntos",
+    "latePayment": "Hubo un pago de tarjeta por debajo del mínimo: la nota queda en 49 como máximo.",
+    "overLimit": "{{name}} está {{amount}} por encima del cupo.",
+    "emptyTitle": "Todavía no hay datos para tu nota",
+    "emptyBody": "El termómetro se calcula con los períodos cerrados (de salario a salario). Le falta:"
+  }
+}

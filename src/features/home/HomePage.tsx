@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { Enter } from '@/components/ui'
+import { HealthScoreCard } from '@/features/assistant/components/HealthScoreCard'
 import { useSelectedPeriod } from '@/hooks'
 
 import { GoalsCard } from './components/GoalsCard'
@@ -37,6 +38,9 @@ export function HomePage() {
           <Enter order={4} className="space-y-6 lg:col-span-5">
             <NetWorthCard />
             <ReceivablesCard />
+          </Enter>
+          <Enter order={5} className="lg:col-span-12">
+            <HealthScoreCard periodId={periodId} />
           </Enter>
         </div>
       )}
