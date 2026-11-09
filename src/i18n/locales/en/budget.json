@@ -1,0 +1,84 @@
+{
+  "title": "Budget",
+  "eyebrowLoading": "Loading period…",
+  "description": "How much you've spent in each category against its limit. The server computes the limits; here you change where they come from.",
+  "listLabel": "Categories with a budget",
+  "empty": "This period has no budget yet. Give a category a rule or a limit, or recalculate.",
+  "rest": {
+    "toggle_one": "{{count}} category without a budget",
+    "toggle_other": "{{count}} categories without a budget"
+  },
+  "row": {
+    "edit": "Edit the {{category}} budget",
+    "spentOf": "{{spent}} of {{limit}}",
+    "notCalculated": "Not calculated yet",
+    "progress": "Spent on {{category}}"
+  },
+  "source": {
+    "fixed": "Recurring: {{names}}",
+    "rule": "Rule: {{percentage}} of the base",
+    "manual": "Manual limit",
+    "none": "No budget"
+  },
+  "how": {
+    "title": "How the server computes it",
+    "base": "Period base = balance carried from the previous period + income − recurring expenses − card installments due in the period. What you've already spent doesn't reduce it.",
+    "fixed": "A category with active recurring expenses: its limit is the sum of their estimated amounts.",
+    "rule": "A category with a rule: base × percentage (if the base is negative, it's $0).",
+    "installments": "Card installments due in the period are added to the limit of the purchase's category.",
+    "manual": "With neither: the limit you set by hand applies, for that period only."
+  },
+  "recalculate": {
+    "action": "Recalculate",
+    "title": "Recalculate the budget?",
+    "what": "{{period}} is recalculated (and the following periods, if any):",
+    "limits": "Limits come again from your recurring expenses, rules and installments, with an up-to-date base.",
+    "spent": "Spending is counted again from the period's movements.",
+    "manual": "A manual limit is kept only in categories with no recurring expense, rule or installments in the period.",
+    "confirm": "Recalculate",
+    "done": "Budget recalculated"
+  },
+  "edit": {
+    "title": "{{category}} budget",
+    "done": "Done",
+    "appliesLater": "Rule saved. It applies with the next movement you log or when you recalculate.",
+    "installmentsNote": "If this category has card installments in the period, the server adds them to the limit.",
+    "errors": {
+      "percentage": "Between 0 and 100, up to two decimals",
+      "limit": "Enter an amount (0 is fine)"
+    },
+    "fixed": {
+      "explain": "This category has active recurring expenses, so its limit is the sum of their estimated amounts. To change it, edit or pause those recurring expenses.",
+      "goToRecurring": "Go to recurring expenses"
+    },
+    "rule": {
+      "explain": "The limit is this percentage of the period's base, which the server computes.",
+      "explainNew": "With a rule, the limit is a percentage of each period's base, which the server computes. It replaces the manual limit.",
+      "label": "Share of the base",
+      "current": "Current limit in {{period}}: {{limit}}",
+      "cannotRemove": "The rule can't be removed here (the server doesn't support it yet); at 0% the limit is $0.",
+      "save": "Save rule",
+      "backToManual": "Use a manual limit instead"
+    },
+    "apply": {
+      "saved": "Rule saved: {{category}} = {{percentage}} of the base.",
+      "laterHint": "If you don't recalculate now, the rule applies with the next movement you log.",
+      "later": "Not now",
+      "now": "Recalculate now"
+    },
+    "manual": {
+      "explain": "This category has no recurring expense or rule: its limit is what you set, for {{period}} only.",
+      "label": "Limit in {{period}}",
+      "keeps": "Recalculating keeps it as long as the category has no rule, recurring expense or card installments in the period.",
+      "useRule": "Use a percentage",
+      "save": "Save limit"
+    },
+    "result": {
+      "newLimit": "New {{category}} limit, per the server",
+      "before": "Before: {{amount}}",
+      "same": "Same as before.",
+      "manualNote": "Only this period changed.",
+      "ruleNote": "The server recalculated every limit of the period with the current base and recounted spending."
+    }
+  }
+}

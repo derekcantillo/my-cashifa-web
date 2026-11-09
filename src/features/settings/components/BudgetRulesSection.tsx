@@ -1,26 +1,24 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
-import { Button, InlineError, Input, Skeleton } from '@/components/ui'
+import { Button, buttonClassName, InlineError, Input, Skeleton } from '@/components/ui'
 import { useBudgetRules, useFormatters, useUpdateBudgetRules } from '@/hooks'
 import { CATEGORY_META } from '@/lib/categoryMeta'
 import { cn } from '@/lib/cn'
+import { ROUTES } from '@/lib/routes'
 import { useToastStore } from '@/store/toastStore'
-import { CATEGORIES, type BudgetRule, type Category } from '@/types'
+import { CATEGORIES, type BudgetRule } from '@/types'
+
+import {
+  draftTotal,
+  ruleDraft,
+  ruleDraftError,
+  rulesToSave,
+  type RuleDraft,
+} from '../lib/budgetRules'
 
 import { SettingsSection } from './SettingsSection'
-
-type Draft = Record<Category, string>
-
-function parsePercentage(value: string): number {
-  const normalized = value.trim().replace(',', '.')
-  return normalized === '' ? 0 : Number(normalized)
-}
-
-function isValidPercentage(value: string): boolean {
-  const n = parsePercentage(value)
-  return Number.isFinite(n) && n >= 0 && n <= 100 && /^\d*([.,]\d{0,2})?$/.test(value.trim())
-}
 
 export function BudgetRulesSection() {
   const { t } = useTranslation('settings')
@@ -45,40 +43,33 @@ export function BudgetRulesSection() {
   )
 }
 
-/** Local draft for every category; saved all together with one request. */
+/**
+ * Local draft for every category; saved together with one request that only carries what
+ * changed. Empty = no rule (only for categories that don't have one yet).
+ */
 function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
   const { t } = useTranslation(['settings', 'categories', 'common'])
   const { locale } = useFormatters()
   const updateRules = useUpdateBudgetRules()
   const pushToast = useToastStore(state => state.push)
+  const [draft, setDraft] = useState<RuleDraft>(() => ruleDraft(rules))
 
-  // Every category, not only those with a rule; missing ones start at 0.
-  const [draft, setDraft] = useState<Draft>(() => {
-    const byCategory = new Map(rules.map(rule => [rule.category, rule.targetPercentage]))
-    return Object.fromEntries(
-      CATEGORIES.map(category => [category, String(byCategory.get(category) ?? 0)]),
-    ) as Draft
-  })
-
-  const allValid = CATEGORIES.every(category => isValidPercentage(draft[category]))
-  const total = CATEGORIES.reduce(
-    (sum, category) => sum + (parsePercentage(draft[category]) || 0),
-    0,
-  )
+  const ruleCategories = new Set(rules.map(rule => rule.category))
+  const errorOf = (category: BudgetRule['category']) =>
+    ruleDraftError(draft[category], ruleCategories.has(category))
+  const allValid = CATEGORIES.every(category => errorOf(category) === null)
+  const changes = rulesToSave(rules, draft)
+  const total = draftTotal(draft)
   const overLimit = total > 100
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 })
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
-    if (!allValid) return
+    if (!allValid || changes.length === 0) return
     // Not blocked above 100%: that's only a warning; the backend applies its own rules.
-    updateRules.mutate(
-      CATEGORIES.map(category => ({
-        category,
-        targetPercentage: parsePercentage(draft[category]),
-      })),
-      { onSuccess: () => pushToast(t('settings:rules.saved')) },
-    )
+    updateRules.mutate(changes, {
+      onSuccess: () => pushToast(t('settings:rules.saved')),
+    })
   }
 
   return (
@@ -88,16 +79,16 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
           const meta = CATEGORY_META[category]
           const Icon = meta.icon
           const inputId = `rule-${category}`
-          const invalid = !isValidPercentage(draft[category])
+          const error = errorOf(category)
           return (
             <li key={category} className="flex items-center gap-3 py-2.5">
               <Icon className="size-[18px] shrink-0 text-ink-muted" aria-hidden />
               <label htmlFor={inputId} className="flex-1 text-body text-ink">
                 {t(meta.translationKey)}
               </label>
-              {invalid && (
+              {error && (
                 <span id={`${inputId}-error`} className="text-body-sm text-negative">
-                  {t('settings:rules.invalid')}
+                  {t(`settings:rules.errors.${error}`)}
                 </span>
               )}
               <div className="flex items-center gap-1.5">
@@ -105,12 +96,13 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
                   id={inputId}
                   inputMode="decimal"
                   autoComplete="off"
+                  placeholder={t('settings:rules.noRule')}
                   value={draft[category]}
                   onChange={event =>
                     setDraft(current => ({ ...current, [category]: event.target.value }))
                   }
-                  invalid={invalid}
-                  aria-describedby={invalid ? `${inputId}-error` : undefined}
+                  invalid={error !== null}
+                  aria-describedby={error ? `${inputId}-error` : undefined}
                   className="h-9 w-20 text-right tabular-nums"
                 />
                 <span className="text-body-sm text-ink-muted" aria-hidden>
@@ -133,9 +125,19 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
           {t('settings:rules.total', { total: percent.format(total / 100) })}
           {overLimit && <> · {t('settings:rules.over')}</>}
         </p>
-        <Button type="submit" size="sm" disabled={!allValid} loading={updateRules.isPending}>
-          {t('settings:rules.save')}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Link to={ROUTES.budget} className={buttonClassName({ variant: 'ghost', size: 'sm' })}>
+            {t('settings:rules.seeBudget')}
+          </Link>
+          <Button
+            type="submit"
+            size="sm"
+            disabled={!allValid || changes.length === 0}
+            loading={updateRules.isPending}
+          >
+            {t('settings:rules.save')}
+          </Button>
+        </div>
       </div>
       {updateRules.isError && (
         <p role="alert" className="pb-4 text-body-sm text-negative">

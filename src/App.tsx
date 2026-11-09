@@ -45,6 +45,13 @@ const router = createBrowserRouter([
                 ),
               },
               {
+                path: ROUTES.budget,
+                lazy: lazyScreen(
+                  () => import('@/features/budget'),
+                  m => m.BudgetPage,
+                ),
+              },
+              {
                 path: ROUTES.goals,
                 lazy: lazyScreen(
                   () => import('@/features/goals'),

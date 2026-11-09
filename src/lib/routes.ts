@@ -2,6 +2,7 @@ export const ROUTES = {
   setup: '/setup',
   dashboard: '/',
   transactions: '/gastos',
+  budget: '/presupuesto',
   goals: '/metas',
   /** Old detail URL: redirects to `/metas?goal=:id`. */
   goalDetail: '/metas/:id',

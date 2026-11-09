@@ -16,7 +16,8 @@
     "netWorth": "Patrimonio neto",
     "settings": "Ajustes",
     "unread_one": "{{count}} sin leer",
-    "unread_other": "{{count}} sin leer"
+    "unread_other": "{{count}} sin leer",
+    "budget": "Presupuesto"
   },
   "actions": {
     "registerExpense": "Registrar gasto",

@@ -1,0 +1,84 @@
+{
+  "title": "Presupuesto",
+  "eyebrowLoading": "Cargando período…",
+  "description": "Cuánto llevas gastado en cada categoría frente a su límite. Los límites los calcula el servidor; aquí cambias de dónde salen.",
+  "listLabel": "Categorías con presupuesto",
+  "empty": "Este período todavía no tiene presupuesto. Ponle una regla o un límite a una categoría, o recalcula.",
+  "rest": {
+    "toggle_one": "{{count}} categoría sin presupuesto",
+    "toggle_other": "{{count}} categorías sin presupuesto"
+  },
+  "row": {
+    "edit": "Editar el presupuesto de {{category}}",
+    "spentOf": "{{spent}} de {{limit}}",
+    "notCalculated": "Sin calcular aún",
+    "progress": "Gastado en {{category}}"
+  },
+  "source": {
+    "fixed": "Gasto fijo: {{names}}",
+    "rule": "Regla: {{percentage}} de la base",
+    "manual": "Límite manual",
+    "none": "Sin presupuesto"
+  },
+  "how": {
+    "title": "Cómo calcula el servidor",
+    "base": "Base del período = saldo que viene del período anterior + ingresos − gastos fijos − cuotas de tarjeta del período. Lo que ya gastaste no la reduce.",
+    "fixed": "Categoría con gastos fijos activos: su límite es la suma de sus montos estimados.",
+    "rule": "Categoría con regla: base × porcentaje (si la base es negativa, queda en $ 0).",
+    "installments": "Las cuotas de tarjeta que vencen en el período se suman al límite de la categoría de la compra.",
+    "manual": "Sin gasto fijo ni regla: vale el límite que pongas a mano, solo para ese período."
+  },
+  "recalculate": {
+    "action": "Recalcular",
+    "title": "¿Recalcular el presupuesto?",
+    "what": "Se recalcula {{period}} (y los períodos siguientes, si los hay):",
+    "limits": "Los límites vuelven a salir de tus gastos fijos, reglas y cuotas, con la base al día.",
+    "spent": "Lo gastado se vuelve a contar con los movimientos del período.",
+    "manual": "Un límite manual solo se conserva en categorías sin gasto fijo, regla ni cuotas en el período.",
+    "confirm": "Recalcular",
+    "done": "Presupuesto recalculado"
+  },
+  "edit": {
+    "title": "Presupuesto de {{category}}",
+    "done": "Listo",
+    "appliesLater": "Regla guardada. Se aplica con el próximo movimiento que registres o al recalcular.",
+    "installmentsNote": "Si hay cuotas de tarjeta de esta categoría en el período, el servidor las suma al límite.",
+    "errors": {
+      "percentage": "Entre 0 y 100, con hasta dos decimales",
+      "limit": "Escribe un monto (puede ser 0)"
+    },
+    "fixed": {
+      "explain": "Esta categoría tiene gastos fijos activos, así que su límite es la suma de sus montos estimados. Para cambiarlo, edita o pausa esos gastos fijos.",
+      "goToRecurring": "Ir a gastos fijos"
+    },
+    "rule": {
+      "explain": "El límite sale de este porcentaje sobre la base del período, que calcula el servidor.",
+      "explainNew": "Con una regla, el límite sale de un porcentaje sobre la base de cada período, que calcula el servidor. Reemplaza al límite manual.",
+      "label": "Porcentaje de la base",
+      "current": "Límite actual en {{period}}: {{limit}}",
+      "cannotRemove": "La regla no se puede quitar desde aquí (el servidor todavía no lo permite); con 0 % el límite queda en $ 0.",
+      "save": "Guardar regla",
+      "backToManual": "Mejor un límite manual"
+    },
+    "apply": {
+      "saved": "Regla guardada: {{category}} = {{percentage}} de la base.",
+      "laterHint": "Si no recalculas ahora, la regla se aplica con el próximo movimiento que registres.",
+      "later": "Ahora no",
+      "now": "Recalcular ahora"
+    },
+    "manual": {
+      "explain": "Esta categoría no tiene gasto fijo ni regla: su límite es el que pongas, solo para {{period}}.",
+      "label": "Límite en {{period}}",
+      "keeps": "Se conserva al recalcular mientras la categoría no tenga regla, gasto fijo ni cuotas de tarjeta en el período.",
+      "useRule": "Usar un porcentaje",
+      "save": "Guardar límite"
+    },
+    "result": {
+      "newLimit": "Nuevo límite de {{category}}, según el servidor",
+      "before": "Antes: {{amount}}",
+      "same": "Igual que antes.",
+      "manualNote": "Solo cambió este período.",
+      "ruleNote": "El servidor recalculó todos los límites del período con la base actual y volvió a contar lo gastado."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import enAlerts from './locales/en/alerts.json'
 import enAuth from './locales/en/auth.json'
+import enBudget from './locales/en/budget.json'
 import enCategories from './locales/en/categories.json'
 import enCommon from './locales/en/common.json'
 import enHome from './locales/en/home.json'
@@ -11,6 +12,7 @@ import enSettings from './locales/en/settings.json'
 import enTransactions from './locales/en/transactions.json'
 import esAlerts from './locales/es/alerts.json'
 import esAuth from './locales/es/auth.json'
+import esBudget from './locales/es/budget.json'
 import esCategories from './locales/es/categories.json'
 import esCommon from './locales/es/common.json'
 import esHome from './locales/es/home.json'
@@ -31,6 +33,7 @@ export const resources = {
   es: {
     common: esCommon,
     auth: esAuth,
+    budget: esBudget,
     categories: esCategories,
     home: esHome,
     transactions: esTransactions,
@@ -44,6 +47,7 @@ export const resources = {
   en: {
     common: enCommon,
     auth: enAuth,
+    budget: enBudget,
     categories: enCategories,
     home: enHome,
     transactions: enTransactions,

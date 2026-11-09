@@ -7,13 +7,22 @@ import {
   Settings,
   Target,
   TrendingUp,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
 import { ROUTES } from '@/lib/routes'
 
 export type NavItemId =
-  'dashboard' | 'transactions' | 'goals' | 'reports' | 'loans' | 'alerts' | 'netWorth' | 'settings'
+  | 'dashboard'
+  | 'transactions'
+  | 'budget'
+  | 'goals'
+  | 'reports'
+  | 'loans'
+  | 'alerts'
+  | 'netWorth'
+  | 'settings'
 
 export interface NavItem {
   id: NavItemId
@@ -26,6 +35,7 @@ export interface NavItem {
 export const MAIN_NAV_ITEMS: readonly NavItem[] = [
   { id: 'dashboard', to: ROUTES.dashboard, icon: House },
   { id: 'transactions', to: ROUTES.transactions, icon: Receipt },
+  { id: 'budget', to: ROUTES.budget, icon: Wallet },
   { id: 'goals', to: ROUTES.goals, icon: Target },
   { id: 'reports', to: ROUTES.reports, icon: ChartColumn },
   { id: 'loans', to: ROUTES.loans, icon: HandCoins },

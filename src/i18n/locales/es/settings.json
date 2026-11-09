@@ -192,13 +192,18 @@
   },
   "rules": {
     "title": "Reglas de presupuesto",
-    "description": "Qué porcentaje de tu base del periodo va a cada categoría. Se aplican la próxima vez que se recalcule el presupuesto.",
+    "description": "Qué porcentaje de la base del período va a cada categoría (vacío = sin regla). Se aplican al recalcular el presupuesto o con el próximo movimiento que registres.",
     "save": "Guardar reglas",
     "total": "Total: {{total}}",
     "over": "La suma supera el 100%",
-    "invalid": "Entre 0 y 100",
     "saved": "Reglas guardadas",
-    "saveError": "No se pudieron guardar las reglas. Inténtalo de nuevo."
+    "saveError": "No se pudieron guardar las reglas. Inténtalo de nuevo.",
+    "noRule": "—",
+    "errors": {
+      "invalid": "Entre 0 y 100",
+      "cannotRemove": "Usa 0 %: no se puede quitar"
+    },
+    "seeBudget": "Ver presupuesto"
   },
   "savings": {
     "title": "Ahorro objetivo",

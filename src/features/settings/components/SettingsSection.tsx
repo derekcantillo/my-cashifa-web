@@ -21,10 +21,10 @@ export function SettingsSection({
   children,
 }: SettingsSectionProps) {
   return (
-    <section aria-labelledby={id} className="scroll-mt-24 space-y-4">
+    <section aria-labelledby={id} className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div className="min-w-0 space-y-1">
-          <h2 id={id} className="text-title text-ink">
+          <h2 id={id} className="scroll-mt-24 text-title text-ink">
             {title}
           </h2>
           {description && (
