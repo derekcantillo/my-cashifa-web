@@ -45,6 +45,13 @@ const router = createBrowserRouter([
                 ),
               },
               {
+                path: ROUTES.assistantMemory,
+                lazy: lazyScreen(
+                  () => import('@/features/assistant'),
+                  m => m.MemoryPage,
+                ),
+              },
+              {
                 path: ROUTES.assistant,
                 lazy: lazyScreen(
                   () => import('@/features/assistant'),

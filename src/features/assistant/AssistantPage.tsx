@@ -1,10 +1,12 @@
-import { ChevronDown, Inbox, Sparkles } from 'lucide-react'
+import { Brain, ChevronDown, Inbox, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 import {
   Badge,
   Button,
+  buttonClassName,
   Card,
   EmptyState,
   Enter,
@@ -14,6 +16,7 @@ import {
 } from '@/components/ui'
 import { useAssistantBatches, useFormatters } from '@/hooks'
 import { cn } from '@/lib/cn'
+import { ROUTES } from '@/lib/routes'
 import { useAssistantPanelStore } from '@/store/assistantPanelStore'
 
 import { BatchCard } from './components/BatchCard'
@@ -38,9 +41,15 @@ export function AssistantPage() {
           title={t('page.title')}
           description={t('page.description')}
           actions={
-            <Button variant="secondary" icon={Sparkles} onClick={toggleAssistant}>
-              {t('page.openChat')}
-            </Button>
+            <>
+              <Link to={ROUTES.assistantMemory} className={buttonClassName({ variant: 'ghost' })}>
+                <Brain aria-hidden className="size-4" />
+                {t('page.memory')}
+              </Link>
+              <Button variant="secondary" icon={Sparkles} onClick={toggleAssistant}>
+                {t('page.openChat')}
+              </Button>
+            </>
           }
         />
       </Enter>

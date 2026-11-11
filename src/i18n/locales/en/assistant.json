@@ -107,7 +107,8 @@
       "CREATE_TRANSACTION": "New",
       "CREATE_TRANSFER": "Transfer",
       "UPDATE_TRANSACTION": "Change",
-      "DELETE_TRANSACTION": "Delete"
+      "DELETE_TRANSACTION": "Delete",
+      "CREATE_MEMORY": "Remember"
     },
     "fields": {
       "account": "Account",
@@ -164,6 +165,65 @@
     "rows_one": "{{count}} proposal",
     "rows_other": "{{count}} proposals",
     "emptyTitle": "No batches yet",
-    "emptyBody": "When you ask CashifAI to log or fix movements, its proposals show up here for review."
+    "emptyBody": "When you ask CashifAI to log or fix movements, its proposals show up here for review.",
+    "memory": "Memory"
+  },
+  "memory": {
+    "title": "CashifAI's memory",
+    "description": "What CashifAI remembers about you between conversations. You decide what stays: the assistant can only propose entries, and they're approved in their batch.",
+    "back": "Assistant",
+    "add": "Add",
+    "privacyTitle": "What the model sees",
+    "privacy": "Active entries are sent to the model in every conversation, pseudonymized (names and phone numbers are replaced before they leave). Only the {{limit}} most recent active ones go.",
+    "activeCount": "{{count}} active of {{limit}}.",
+    "overLimit": "The oldest no longer reach the model: archive the ones you don't need.",
+    "showArchived": "Show archived",
+    "groups": {
+      "PROFILE": "Profile",
+      "FACT": "Facts",
+      "PREFERENCE": "Preferences"
+    },
+    "kinds": {
+      "PROFILE": "Profile",
+      "FACT": "Fact",
+      "PREFERENCE": "Preference"
+    },
+    "status": {
+      "PROPOSED": "Proposed",
+      "ACTIVE": "Active",
+      "ARCHIVED": "Archived"
+    },
+    "groupEmpty": "Nothing here yet.",
+    "byAssistant": "Proposed by CashifAI",
+    "approveInBatch": "Approve it in its batch",
+    "edit": "Edit",
+    "archive": "Archive",
+    "restore": "Reactivate",
+    "delete": "Delete",
+    "archived": "Entry archived",
+    "restored": "Entry reactivated",
+    "deleted": "Entry deleted",
+    "deleteTitle": "Delete this entry?",
+    "deleteBody": "“{{text}}” will be deleted. CashifAI stops remembering it.",
+    "emptyTitle": "CashifAI doesn't remember anything yet",
+    "emptyBody": "Add things you want it to keep in mind, like your payday or how you prefer answers.",
+    "createTitle": "New entry",
+    "editTitle": "Edit entry",
+    "kindLabel": "Type",
+    "textLabel": "What it should remember",
+    "textPlaceholder": "E.g. I get paid on the last business day of the month.",
+    "textHelp": "{{count}}/{{max}}",
+    "textErrors": {
+      "required": "Write what it should remember",
+      "tooLong": "At most {{max}} characters"
+    },
+    "save": "Save",
+    "errors": {
+      "validation": "Check the data (type and a text of up to 500 characters).",
+      "notFound": "This entry no longer exists.",
+      "rateLimit": "Too many actions in a row (10 a minute at most). Wait a minute.",
+      "offline": "Can't reach the server. Try again.",
+      "unknown": "Something went wrong. Try again."
+    }
   }
 }

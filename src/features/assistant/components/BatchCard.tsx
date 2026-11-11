@@ -351,33 +351,44 @@ function ProposalRow({
               <span className="truncate text-ink-muted">{movement.description}</span>
             )}
           </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-body-sm">
-            <dt className="text-ink-subtle">{t('assistant:batch.fields.account')}</dt>
-            <dd className={cn('text-ink', changed('accountId') && 'font-medium')}>
-              {account || '—'}
-            </dd>
-            <dt className="text-ink-subtle">{t('assistant:batch.fields.amount')}</dt>
-            <dd className="text-ink tabular-nums">
-              {changed('amount') && before?.amount !== null && before?.amount !== undefined && (
-                <s className="mr-1.5 text-ink-subtle">{money(before.amount)}</s>
+          {proposal.memory ? (
+            <p className="text-body-sm text-ink text-pretty">
+              {proposal.memory.kind && (
+                <span className="text-ink-subtle">
+                  {t(`assistant:memory.kinds.${proposal.memory.kind}`)} ·{' '}
+                </span>
               )}
-              <span className={cn(changed('amount') && 'font-medium')}>
-                {movement.amount === null ? '—' : money(movement.amount)}
-              </span>
-            </dd>
-            <dt className="text-ink-subtle">{t('assistant:batch.fields.category')}</dt>
-            <dd className={cn('text-ink', changed('category') && 'font-medium')}>
-              {categoryLabel ?? '—'}
-            </dd>
-            {day && (
-              <>
-                <dt className="text-ink-subtle">{t('assistant:batch.fields.date')}</dt>
-                <dd className={cn('text-ink', changed('transactionDate') && 'font-medium')}>
-                  {formatDayMonth(dateKeyToDate(day), locale)}
-                </dd>
-              </>
-            )}
-          </dl>
+              {proposal.memory.text}
+            </p>
+          ) : (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-body-sm">
+              <dt className="text-ink-subtle">{t('assistant:batch.fields.account')}</dt>
+              <dd className={cn('text-ink', changed('accountId') && 'font-medium')}>
+                {account || '—'}
+              </dd>
+              <dt className="text-ink-subtle">{t('assistant:batch.fields.amount')}</dt>
+              <dd className="text-ink tabular-nums">
+                {changed('amount') && before?.amount !== null && before?.amount !== undefined && (
+                  <s className="mr-1.5 text-ink-subtle">{money(before.amount)}</s>
+                )}
+                <span className={cn(changed('amount') && 'font-medium')}>
+                  {movement.amount === null ? '—' : money(movement.amount)}
+                </span>
+              </dd>
+              <dt className="text-ink-subtle">{t('assistant:batch.fields.category')}</dt>
+              <dd className={cn('text-ink', changed('category') && 'font-medium')}>
+                {categoryLabel ?? '—'}
+              </dd>
+              {day && (
+                <>
+                  <dt className="text-ink-subtle">{t('assistant:batch.fields.date')}</dt>
+                  <dd className={cn('text-ink', changed('transactionDate') && 'font-medium')}>
+                    {formatDayMonth(dateKeyToDate(day), locale)}
+                  </dd>
+                </>
+              )}
+            </dl>
+          )}
           {proposal.reason && (
             <p className="text-body-sm text-ink-muted text-pretty">{proposal.reason}</p>
           )}

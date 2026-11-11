@@ -143,6 +143,7 @@ export const PROPOSAL_KINDS = [
   'CREATE_TRANSFER',
   'UPDATE_TRANSACTION',
   'DELETE_TRANSACTION',
+  'CREATE_MEMORY',
 ] as const
 export type ProposalKind = (typeof PROPOSAL_KINDS)[number]
 
@@ -199,6 +200,8 @@ export interface AssistantProposal {
   stale: boolean
   /** HTTP status of the failure when applying it, if any. */
   errorStatus: number | null
+  /** CREATE_MEMORY: what CashifAI wants to remember. */
+  memory: { kind: MemoryKind | null; text: string } | null
 }
 
 export interface AssistantBatchSummary {
@@ -217,3 +220,28 @@ export interface AssistantBatch extends AssistantBatchSummary {
 }
 
 export type ProposalDecision = 'APPROVED' | 'REJECTED'
+
+// ---- CashifAI's memory: Derek manages it; the assistant only proposes (CREATE_MEMORY) ----
+
+export const MEMORY_KINDS = ['PROFILE', 'FACT', 'PREFERENCE'] as const
+export type MemoryKind = (typeof MEMORY_KINDS)[number]
+
+export const MEMORY_STATUSES = ['PROPOSED', 'ACTIVE', 'ARCHIVED'] as const
+export type MemoryStatus = (typeof MEMORY_STATUSES)[number]
+
+export interface MemoryEntry {
+  id: string
+  kind: MemoryKind
+  text: string
+  status: MemoryStatus
+  /** Who wrote it (`DEREK`, or the assistant through a batch). */
+  origin: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface MemoryInput {
+  kind: MemoryKind
+  text: string
+  status?: MemoryStatus
+}

@@ -107,7 +107,8 @@
       "CREATE_TRANSACTION": "Nuevo",
       "CREATE_TRANSFER": "Transferencia",
       "UPDATE_TRANSACTION": "Cambio",
-      "DELETE_TRANSACTION": "Eliminar"
+      "DELETE_TRANSACTION": "Eliminar",
+      "CREATE_MEMORY": "Recordar"
     },
     "fields": {
       "account": "Cuenta",
@@ -164,6 +165,65 @@
     "rows_one": "{{count}} propuesta",
     "rows_other": "{{count}} propuestas",
     "emptyTitle": "Todavía no hay lotes",
-    "emptyBody": "Cuando le pidas a CashifAI registrar o corregir movimientos, sus propuestas aparecen aquí para revisarlas."
+    "emptyBody": "Cuando le pidas a CashifAI registrar o corregir movimientos, sus propuestas aparecen aquí para revisarlas.",
+    "memory": "Memoria"
+  },
+  "memory": {
+    "title": "Memoria de CashifAI",
+    "description": "Lo que CashifAI recuerda de ti entre conversaciones. Tú decides qué queda: el asistente solo puede proponer entradas, y se aprueban en su lote.",
+    "back": "Asistente",
+    "add": "Agregar",
+    "privacyTitle": "Qué ve el modelo",
+    "privacy": "Las entradas activas se envían al modelo en cada conversación, seudonimizadas (nombres y teléfonos se reemplazan antes de salir). Solo van las {{limit}} activas más recientes.",
+    "activeCount": "{{count}} activas de {{limit}}.",
+    "overLimit": "Las más viejas ya no llegan al modelo: archiva las que no necesites.",
+    "showArchived": "Mostrar archivadas",
+    "groups": {
+      "PROFILE": "Perfil",
+      "FACT": "Hechos",
+      "PREFERENCE": "Preferencias"
+    },
+    "kinds": {
+      "PROFILE": "Perfil",
+      "FACT": "Hecho",
+      "PREFERENCE": "Preferencia"
+    },
+    "status": {
+      "PROPOSED": "Propuesta",
+      "ACTIVE": "Activa",
+      "ARCHIVED": "Archivada"
+    },
+    "groupEmpty": "Nada aquí todavía.",
+    "byAssistant": "Propuesta por CashifAI",
+    "approveInBatch": "Apruébala en su lote",
+    "edit": "Editar",
+    "archive": "Archivar",
+    "restore": "Reactivar",
+    "delete": "Borrar",
+    "archived": "Entrada archivada",
+    "restored": "Entrada reactivada",
+    "deleted": "Entrada borrada",
+    "deleteTitle": "¿Borrar esta entrada?",
+    "deleteBody": "Se borra «{{text}}». CashifAI deja de recordarlo.",
+    "emptyTitle": "CashifAI todavía no recuerda nada",
+    "emptyBody": "Agrega datos que quieras que tenga en cuenta, como tu día de pago o cómo prefieres que te responda.",
+    "createTitle": "Nueva entrada",
+    "editTitle": "Editar entrada",
+    "kindLabel": "Tipo",
+    "textLabel": "Qué debe recordar",
+    "textPlaceholder": "Ej. Me pagan el último día hábil del mes.",
+    "textHelp": "{{count}}/{{max}}",
+    "textErrors": {
+      "required": "Escribe qué debe recordar",
+      "tooLong": "Máximo {{max}} caracteres"
+    },
+    "save": "Guardar",
+    "errors": {
+      "validation": "Revisa los datos (tipo y texto de hasta 500 caracteres).",
+      "notFound": "Esta entrada ya no existe.",
+      "rateLimit": "Demasiadas acciones seguidas (máximo 10 por minuto). Espera un minuto.",
+      "offline": "Sin conexión con el servidor. Vuelve a intentarlo.",
+      "unknown": "Algo salió mal. Vuelve a intentarlo."
+    }
   }
 }

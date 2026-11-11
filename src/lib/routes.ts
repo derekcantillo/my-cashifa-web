@@ -13,6 +13,7 @@ export const ROUTES = {
   alerts: '/alertas',
   netWorth: '/patrimonio-neto',
   assistant: '/asistente',
+  assistantMemory: '/asistente/memoria',
   settings: '/ajustes',
   /** Development only. */
   designShowcase: '/__design',

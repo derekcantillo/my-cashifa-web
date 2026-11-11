@@ -53,6 +53,8 @@ function useBatchWrite(write: (id: string) => Promise<AssistantBatch>) {
       queryClient.setQueryData(queryKeys.assistant.batch(batch.id), batch)
       // Movements were created, changed or deleted: everything financial moves.
       await invalidateFinancialState(queryClient)
+      // A CREATE_MEMORY proposal becomes an active entry when applied.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.assistant.memory })
     },
     // On failure the batch may have changed too (stale rows, expired, partial).
     onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.assistant.batches }),

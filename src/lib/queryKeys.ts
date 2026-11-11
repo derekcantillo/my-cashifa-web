@@ -68,6 +68,7 @@ export const queryKeys = {
     healthScore: (periodId: string | undefined) => ['assistant', 'healthScore', periodId] as const,
     usage: ['assistant', 'usage'] as const,
     batches: ['assistant', 'batches'] as const,
+    memory: ['assistant', 'memory'] as const,
     batchList: (limit: number) => ['assistant', 'batches', 'list', limit] as const,
     batch: (id: string | undefined) => ['assistant', 'batches', 'detail', id] as const,
   },

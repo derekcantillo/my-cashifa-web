@@ -1,12 +1,14 @@
 import { parseAmount } from '@/lib/parseAmount'
 import {
   BATCH_STATUSES,
+  MEMORY_KINDS,
   PROPOSAL_KINDS,
   PROPOSAL_STATUSES,
   type AssistantBatch,
   type AssistantBatchSummary,
   type AssistantProposal,
   type BatchStatus,
+  type MemoryKind,
   type ProposalDecision,
   type ProposalKind,
   type ProposalMovement,
@@ -150,6 +152,17 @@ export function toProposal(raw: RawProposal): AssistantProposal {
     movement = toMovement(payload) ?? EMPTY_MOVEMENT
     if (kind === 'CREATE_TRANSFER' && !movement.type) movement = { ...movement, type: 'TRANSFER' }
   }
+  const memoryKind = str(payload.kind)
+  const memory =
+    kind === 'CREATE_MEMORY'
+      ? {
+          kind: (MEMORY_KINDS as readonly string[]).includes(memoryKind ?? '')
+            ? (memoryKind as MemoryKind)
+            : null,
+          text: str(payload.text) ?? '',
+        }
+      : null
+  if (kind === 'CREATE_MEMORY') movement = EMPTY_MOVEMENT
   const error = isObject(raw.error) ? raw.error : null
   return {
     id: raw.id,
@@ -163,6 +176,7 @@ export function toProposal(raw: RawProposal): AssistantProposal {
     reason: raw.reason,
     stale: error?.stale === true,
     errorStatus: typeof error?.status === 'number' ? error.status : null,
+    memory,
   }
 }
 
