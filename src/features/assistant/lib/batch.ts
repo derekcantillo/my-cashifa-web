@@ -20,10 +20,13 @@ export function isDecidable(proposal: AssistantProposal): boolean {
   return DECIDABLE.includes(proposal.status)
 }
 
-/** "Aprobar todo": every row not approved yet. */
+/**
+ * What "Aprobar todo" (POST /approve-all) approves: the pending rows that are not stale.
+ * Rejected rows keep their decision.
+ */
 export function toApproveAll(batch: AssistantBatch): string[] {
   return batch.proposals
-    .filter(proposal => proposal.status === 'PENDING' || proposal.status === 'REJECTED')
+    .filter(proposal => proposal.status === 'PENDING' && !proposal.stale)
     .map(proposal => proposal.id)
 }
 

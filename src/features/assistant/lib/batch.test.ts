@@ -95,13 +95,14 @@ describe('review and apply locks', () => {
     expect(canRollback(batch('IN_REVIEW', []))).toBe(false)
   })
 
-  it('"Aprobar todo" approves pending and rejected rows; applied rows are final', () => {
+  it('"Aprobar todo" approves pending rows that are not stale; rejected keep their decision', () => {
     const mixed = batch('IN_REVIEW', [
       proposal('p1', 'APPROVED'),
       proposal('p2', 'PENDING'),
       proposal('p3', 'REJECTED'),
+      proposal('p4', 'PENDING', true),
     ])
-    expect(toApproveAll(mixed)).toEqual(['p2', 'p3'])
+    expect(toApproveAll(mixed)).toEqual(['p2'])
     expect(isDecidable(proposal('p1', 'APPLIED'))).toBe(false)
     expect(isDecidable(proposal('p1', 'REJECTED'))).toBe(true)
   })

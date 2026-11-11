@@ -36,6 +36,15 @@ export function useDecideProposal() {
   })
 }
 
+/** "Aprobar todo": one request for the whole batch. */
+export function useApproveAll() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (batchId: string) => assistantBatchesRepository.approveAll(batchId),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.assistant.batches }),
+  })
+}
+
 function useBatchWrite(write: (id: string) => Promise<AssistantBatch>) {
   const queryClient = useQueryClient()
   return useMutation({

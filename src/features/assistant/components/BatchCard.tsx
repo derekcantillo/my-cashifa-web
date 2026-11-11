@@ -6,6 +6,7 @@ import { Badge, Button, Input, Modal, SectionError, Skeleton } from '@/component
 import {
   useAccounts,
   useApplyBatch,
+  useApproveAll,
   useAssistantBatch,
   useDecideProposal,
   useFormatters,
@@ -67,13 +68,13 @@ function BatchBody({ batch, compact }: { batch: AssistantBatch; compact: boolean
   const decide = useDecideProposal()
   const apply = useApplyBatch()
   const rollback = useRollbackBatch()
-  const [approvingAll, setApprovingAll] = useState(false)
+  const approveAll = useApproveAll()
   const [confirming, setConfirming] = useState<'apply' | 'rollback' | null>(null)
-  const [lastAction, setLastAction] = useState<BatchAction | null>(null)
+  const [lastAction, setLastAction] = useState<BatchAction | 'approveAll' | null>(null)
 
   const reviewable = canReview(batch)
   const pendingIds = toApproveAll(batch)
-  const busy = decide.isPending || apply.isPending || rollback.isPending || approvingAll
+  const busy = decide.isPending || apply.isPending || rollback.isPending || approveAll.isPending
   const failed =
     lastAction === 'apply'
       ? apply.error
@@ -81,27 +82,17 @@ function BatchBody({ batch, compact }: { batch: AssistantBatch; compact: boolean
         ? rollback.error
         : lastAction === 'decide'
           ? decide.error
-          : null
-  const errorKind = failed && lastAction ? batchErrorKind(lastAction, failed, batch) : null
+          : lastAction === 'approveAll'
+            ? approveAll.error
+            : null
+  const errorKind =
+    failed && lastAction
+      ? batchErrorKind(lastAction === 'approveAll' ? 'decide' : lastAction, failed, batch)
+      : null
 
   const setDecision = (proposal: AssistantProposal, approved: boolean) => {
     setLastAction('decide')
     decide.mutate({ proposalId: proposal.id, status: approved ? 'APPROVED' : 'REJECTED' })
-  }
-
-  // One PATCH per row, in order; stops at the first failure (e.g. the per-minute limit).
-  const approveAll = async () => {
-    setLastAction('decide')
-    setApprovingAll(true)
-    try {
-      for (const proposalId of pendingIds) {
-        await decide.mutateAsync({ proposalId, status: 'APPROVED' })
-      }
-    } catch {
-      // Shown through decide.error.
-    } finally {
-      setApprovingAll(false)
-    }
   }
 
   return (
@@ -156,8 +147,11 @@ function BatchBody({ batch, compact }: { batch: AssistantBatch; compact: boolean
                 size="sm"
                 icon={Check}
                 disabled={pendingIds.length === 0 || busy}
-                loading={approvingAll}
-                onClick={() => void approveAll()}
+                loading={approveAll.isPending}
+                onClick={() => {
+                  setLastAction('approveAll')
+                  approveAll.mutate(batch.id)
+                }}
               >
                 {t('batch.approveAll')}
               </Button>

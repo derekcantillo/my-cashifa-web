@@ -190,6 +190,8 @@ export interface AssistantBatchesRepository {
   list(limit?: number): Promise<AssistantBatchSummary[]>
   get(id: string): Promise<AssistantBatch>
   decide(proposalId: string, status: ProposalDecision): Promise<void>
+  /** Approves every pending proposal in one request (the backend skips stale ones). */
+  approveAll(id: string): Promise<{ approved: number; skipped: number }>
   /** Applies the approved proposals; the backend requires `confirm: true` and today's backup. */
   apply(id: string): Promise<AssistantBatch>
   rollback(id: string): Promise<AssistantBatch>
@@ -208,6 +210,12 @@ const httpRepository: AssistantBatchesRepository = {
   },
   async decide(proposalId, status) {
     await apiClient.patch(`/assistant/proposals/${encodeURIComponent(proposalId)}`, { status })
+  },
+  async approveAll(id) {
+    const { data } = await apiClient.post<{ approved: number; skipped: number }>(
+      `/assistant/batches/${encodeURIComponent(id)}/approve-all`,
+    )
+    return { approved: data.approved, skipped: data.skipped }
   },
   async apply(id) {
     const { data } = await apiClient.post<RawBatch>(
