@@ -36,6 +36,7 @@ const proposal = (id: string, status: ProposalStatus, stale = false): AssistantP
   reason: null,
   stale,
   errorStatus: null,
+  memory: null,
 })
 
 const batch = (
