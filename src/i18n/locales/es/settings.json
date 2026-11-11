@@ -192,7 +192,7 @@
   },
   "rules": {
     "title": "Reglas de presupuesto",
-    "description": "Qué porcentaje de la base del período va a cada categoría (vacío = sin regla). Se aplican al recalcular el presupuesto o con el próximo movimiento que registres.",
+    "description": "Qué porcentaje de la base del período va a cada categoría. Vacía un campo para quitar su regla (su límite vuelve a ser manual). Se aplican al recalcular el presupuesto o con el próximo movimiento que registres.",
     "save": "Guardar reglas",
     "total": "Total: {{total}}",
     "over": "La suma supera el 100%",
@@ -200,8 +200,7 @@
     "saveError": "No se pudieron guardar las reglas. Inténtalo de nuevo.",
     "noRule": "—",
     "errors": {
-      "invalid": "Entre 0 y 100",
-      "cannotRemove": "Usa 0 %: no se puede quitar"
+      "invalid": "Entre 0 y 100"
     },
     "seeBudget": "Ver presupuesto"
   },

@@ -56,9 +56,9 @@
       "explainNew": "Con una regla, el límite sale de un porcentaje sobre la base de cada período, que calcula el servidor. Reemplaza al límite manual.",
       "label": "Porcentaje de la base",
       "current": "Límite actual en {{period}}: {{limit}}",
-      "cannotRemove": "La regla no se puede quitar desde aquí (el servidor todavía no lo permite); con 0 % el límite queda en $ 0.",
       "save": "Guardar regla",
-      "backToManual": "Mejor un límite manual"
+      "backToManual": "Mejor un límite manual",
+      "howToRemove": "Para quitar la regla, vacía su campo en Ajustes → Reglas de presupuesto; el límite vuelve a ser manual."
     },
     "apply": {
       "saved": "Regla guardada: {{category}} = {{percentage}} de la base.",

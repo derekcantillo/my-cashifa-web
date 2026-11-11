@@ -255,7 +255,7 @@ export function BudgetCategoryModal({
           </div>
         </Field>
         {source.kind === 'rule' && (
-          <p className="text-body-sm text-ink-muted text-pretty">{t('edit.rule.cannotRemove')}</p>
+          <p className="text-body-sm text-ink-muted text-pretty">{t('edit.rule.howToRemove')}</p>
         )}
         <p className="text-body-sm text-ink-muted text-pretty">{t('edit.installmentsNote')}</p>
         {errorText && (

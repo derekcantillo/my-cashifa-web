@@ -56,9 +56,9 @@
       "explainNew": "With a rule, the limit is a percentage of each period's base, which the server computes. It replaces the manual limit.",
       "label": "Share of the base",
       "current": "Current limit in {{period}}: {{limit}}",
-      "cannotRemove": "The rule can't be removed here (the server doesn't support it yet); at 0% the limit is $0.",
       "save": "Save rule",
-      "backToManual": "Use a manual limit instead"
+      "backToManual": "Use a manual limit instead",
+      "howToRemove": "To remove the rule, empty its field in Settings → Budget rules; the limit is manual again."
     },
     "apply": {
       "saved": "Rule saved: {{category}} = {{percentage}} of the base.",

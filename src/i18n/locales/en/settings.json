@@ -192,7 +192,7 @@
   },
   "rules": {
     "title": "Budget rules",
-    "description": "What share of the period's base goes to each category (empty = no rule). They apply when the budget is recalculated or with the next movement you log.",
+    "description": "What share of the period's base goes to each category. Empty a field to remove its rule (its limit is manual again). They apply when the budget is recalculated or with the next movement you log.",
     "save": "Save rules",
     "total": "Total: {{total}}",
     "over": "The total is over 100%",
@@ -200,8 +200,7 @@
     "saveError": "Couldn't save the rules. Try again.",
     "noRule": "—",
     "errors": {
-      "invalid": "Between 0 and 100",
-      "cannotRemove": "Use 0%: it can't be removed"
+      "invalid": "Between 0 and 100"
     },
     "seeBudget": "See budget"
   },

@@ -1,5 +1,5 @@
 import { parseAmount } from '@/lib/parseAmount'
-import type { BudgetRule, BudgetRulesUpdateResult } from '@/types'
+import type { BudgetRule, BudgetRulesUpdateResult, Category } from '@/types'
 
 import { apiClient } from './client'
 import { toCategory, type RawAmount } from './mappers'
@@ -23,9 +23,14 @@ export interface BudgetRulesRepository {
   get(): Promise<BudgetRule[]>
   /** Upserts the given rules; categories not sent keep their current rule. */
   update(rules: BudgetRule[]): Promise<BudgetRulesUpdateResult>
+  /** Deletes a category's rule (404 if it has none). Budgets are not recalculated. */
+  remove(category: Category): Promise<void>
 }
 
 const httpBudgetRulesRepository: BudgetRulesRepository = {
+  async remove(category) {
+    await apiClient.delete(`/budget-rules/${encodeURIComponent(category)}`)
+  },
   async get() {
     const { data } = await apiClient.get<RawBudgetRule[]>('/budget-rules')
     return data.map(toBudgetRule)

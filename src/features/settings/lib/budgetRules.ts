@@ -3,7 +3,7 @@ import { CATEGORIES, type BudgetRule, type Category } from '@/types'
 
 export type RuleDraft = Record<Category, string>
 
-export type RuleDraftError = 'invalid' | 'cannotRemove'
+export type RuleDraftError = 'invalid'
 
 /** One field per category: its percentage, or empty when it has no rule. */
 export function ruleDraft(rules: readonly BudgetRule[]): RuleDraft {
@@ -16,13 +16,18 @@ export function ruleDraft(rules: readonly BudgetRule[]): RuleDraft {
   ) as RuleDraft
 }
 
-/**
- * Empty is "no rule", which only a category without one can stay: the backend has no way
- * to delete a rule (PUT /budget-rules only upserts), so an existing one goes to 0 % instead.
- */
-export function ruleDraftError(value: string, hasRule: boolean): RuleDraftError | null {
-  if (value.trim() === '') return hasRule ? 'cannotRemove' : null
+/** Empty is "no rule": a category without one stays so, one with a rule loses it. */
+export function ruleDraftError(value: string): RuleDraftError | null {
+  if (value.trim() === '') return null
   return parseRulePercentage(value) === null ? 'invalid' : null
+}
+
+/**
+ * Categories whose rule is removed (DELETE /budget-rules/:category): they had one and
+ * their field is now empty. Without a rule, their limit is manual again.
+ */
+export function rulesToRemove(rules: readonly BudgetRule[], draft: RuleDraft): Category[] {
+  return rules.filter(rule => draft[rule.category].trim() === '').map(rule => rule.category)
 }
 
 /**

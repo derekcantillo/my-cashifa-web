@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { BudgetRule } from '@/types'
 
-import { draftTotal, ruleDraft, ruleDraftError, rulesToSave } from './budgetRules'
+import { draftTotal, ruleDraft, ruleDraftError, rulesToRemove, rulesToSave } from './budgetRules'
 
 const RULES: BudgetRule[] = [
   { category: 'FOOD', targetPercentage: 20 },
@@ -17,11 +17,16 @@ describe('rule draft', () => {
     expect(draft.PERSONAL).toBe('')
   })
 
-  it('an existing rule cannot be emptied (the backend cannot delete it)', () => {
-    expect(ruleDraftError('', true)).toBe('cannotRemove')
-    expect(ruleDraftError('', false)).toBeNull()
-    expect(ruleDraftError('101', false)).toBe('invalid')
-    expect(ruleDraftError('12,5', true)).toBeNull()
+  it('empty is valid (no rule); anything else must be 0–100', () => {
+    expect(ruleDraftError('')).toBeNull()
+    expect(ruleDraftError('101')).toBe('invalid')
+    expect(ruleDraftError('12,5')).toBeNull()
+  })
+
+  it('emptying a category with a rule removes it; empty without a rule removes nothing', () => {
+    const draft = { ...ruleDraft(RULES), TAXES: ' ', PERSONAL: '' }
+    expect(rulesToRemove(RULES, draft)).toEqual(['TAXES'])
+    expect(rulesToRemove(RULES, ruleDraft(RULES))).toEqual([])
   })
 })
 

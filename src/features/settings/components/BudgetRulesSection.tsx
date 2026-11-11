@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { Button, buttonClassName, InlineError, Input, Skeleton } from '@/components/ui'
-import { useBudgetRules, useFormatters, useUpdateBudgetRules } from '@/hooks'
+import { useBudgetRules, useFormatters, useSaveBudgetRules } from '@/hooks'
 import { CATEGORY_META } from '@/lib/categoryMeta'
 import { cn } from '@/lib/cn'
 import { ROUTES } from '@/lib/routes'
@@ -14,6 +14,7 @@ import {
   draftTotal,
   ruleDraft,
   ruleDraftError,
+  rulesToRemove,
   rulesToSave,
   type RuleDraft,
 } from '../lib/budgetRules'
@@ -44,32 +45,35 @@ export function BudgetRulesSection() {
 }
 
 /**
- * Local draft for every category; saved together with one request that only carries what
- * changed. Empty = no rule (only for categories that don't have one yet).
+ * Local draft for every category; saving sends only what changed. Empty = no rule:
+ * emptying a category that had one deletes it.
  */
 function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
   const { t } = useTranslation(['settings', 'categories', 'common'])
   const { locale } = useFormatters()
-  const updateRules = useUpdateBudgetRules()
+  const updateRules = useSaveBudgetRules()
   const pushToast = useToastStore(state => state.push)
   const [draft, setDraft] = useState<RuleDraft>(() => ruleDraft(rules))
 
-  const ruleCategories = new Set(rules.map(rule => rule.category))
-  const errorOf = (category: BudgetRule['category']) =>
-    ruleDraftError(draft[category], ruleCategories.has(category))
+  const errorOf = (category: BudgetRule['category']) => ruleDraftError(draft[category])
   const allValid = CATEGORIES.every(category => errorOf(category) === null)
   const changes = rulesToSave(rules, draft)
+  const removals = rulesToRemove(rules, draft)
+  const nothingToSave = changes.length === 0 && removals.length === 0
   const total = draftTotal(draft)
   const overLimit = total > 100
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 })
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
-    if (!allValid || changes.length === 0) return
+    if (!allValid || nothingToSave) return
     // Not blocked above 100%: that's only a warning; the backend applies its own rules.
-    updateRules.mutate(changes, {
-      onSuccess: () => pushToast(t('settings:rules.saved')),
-    })
+    updateRules.mutate(
+      { upsert: changes, remove: removals },
+      {
+        onSuccess: () => pushToast(t('settings:rules.saved')),
+      },
+    )
   }
 
   return (
@@ -132,7 +136,7 @@ function BudgetRulesForm({ rules }: { rules: BudgetRule[] }) {
           <Button
             type="submit"
             size="sm"
-            disabled={!allValid || changes.length === 0}
+            disabled={!allValid || nothingToSave}
             loading={updateRules.isPending}
           >
             {t('settings:rules.save')}
