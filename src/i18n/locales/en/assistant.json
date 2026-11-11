@@ -155,5 +155,15 @@
       "offline": "Can't reach the server. Try again.",
       "unknown": "Something went wrong. Try again."
     }
+  },
+  "page": {
+    "title": "Assistant",
+    "description": "The batches of movements CashifAI proposed. Nothing is applied until you approve it; an applied batch can be undone as a whole.",
+    "openChat": "Open CashifAI",
+    "listLabel": "Proposal batches",
+    "rows_one": "{{count}} proposal",
+    "rows_other": "{{count}} proposals",
+    "emptyTitle": "No batches yet",
+    "emptyBody": "When you ask CashifAI to log or fix movements, its proposals show up here for review."
   }
 }

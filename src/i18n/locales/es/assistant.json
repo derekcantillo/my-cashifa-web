@@ -155,5 +155,15 @@
       "offline": "Sin conexión con el servidor. Vuelve a intentarlo.",
       "unknown": "Algo salió mal. Vuelve a intentarlo."
     }
+  },
+  "page": {
+    "title": "Asistente",
+    "description": "Los lotes de movimientos que CashifAI te propuso. Nada se aplica sin que lo apruebes; un lote aplicado se puede deshacer completo.",
+    "openChat": "Abrir CashifAI",
+    "listLabel": "Lotes de propuestas",
+    "rows_one": "{{count}} propuesta",
+    "rows_other": "{{count}} propuestas",
+    "emptyTitle": "Todavía no hay lotes",
+    "emptyBody": "Cuando le pidas a CashifAI registrar o corregir movimientos, sus propuestas aparecen aquí para revisarlas."
   }
 }

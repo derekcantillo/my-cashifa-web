@@ -12,6 +12,7 @@ export const ROUTES = {
   loanDetail: '/prestamos/:id',
   alerts: '/alertas',
   netWorth: '/patrimonio-neto',
+  assistant: '/asistente',
   settings: '/ajustes',
   /** Development only. */
   designShowcase: '/__design',

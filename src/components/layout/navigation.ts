@@ -5,6 +5,7 @@ import {
   House,
   Receipt,
   Settings,
+  Sparkles,
   Target,
   TrendingUp,
   Wallet,
@@ -22,6 +23,7 @@ export type NavItemId =
   | 'loans'
   | 'alerts'
   | 'netWorth'
+  | 'assistant'
   | 'settings'
 
 export interface NavItem {
@@ -41,6 +43,7 @@ export const MAIN_NAV_ITEMS: readonly NavItem[] = [
   { id: 'loans', to: ROUTES.loans, icon: HandCoins },
   { id: 'alerts', to: ROUTES.alerts, icon: Bell, showsUnreadAlerts: true },
   { id: 'netWorth', to: ROUTES.netWorth, icon: TrendingUp },
+  { id: 'assistant', to: ROUTES.assistant, icon: Sparkles },
 ]
 
 /** Pinned to the bottom of the sidebar. */

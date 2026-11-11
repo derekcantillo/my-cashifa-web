@@ -45,6 +45,13 @@ const router = createBrowserRouter([
                 ),
               },
               {
+                path: ROUTES.assistant,
+                lazy: lazyScreen(
+                  () => import('@/features/assistant'),
+                  m => m.AssistantPage,
+                ),
+              },
+              {
                 path: ROUTES.budget,
                 lazy: lazyScreen(
                   () => import('@/features/budget'),
