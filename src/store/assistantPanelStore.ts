@@ -8,6 +8,8 @@ export interface AssistantMessage {
   text: string
   status?: ReplyStatus
   unverifiedFigures?: string[]
+  /** The batch this reply added proposals to (reviewed in the panel). */
+  batchId?: string
 }
 
 interface AssistantPanelState {

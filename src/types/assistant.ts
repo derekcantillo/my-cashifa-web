@@ -98,6 +98,8 @@ export interface AssistantConversation {
 export interface AssistantChatResult {
   conversationId: string
   reply: AssistantReply
+  /** The draft batch the assistant added proposals to this turn (nothing applied). */
+  proposals: { batchId: string; created: number } | null
   /** The caps right after this turn. */
   budget: Omit<AssistantUsage, 'monthCalls' | 'llm'>
 }
@@ -107,3 +109,111 @@ export interface AssistantContext {
   screen?: string
   periodId?: string
 }
+
+// ---- Phase 2a: proposals Derek reviews, applies and undoes by batch ----
+
+export const BATCH_STATUSES = [
+  'DRAFT',
+  'IN_REVIEW',
+  'APPLYING',
+  'APPLIED',
+  'PARTIALLY_APPLIED',
+  'FAILED',
+  'ROLLING_BACK',
+  'ROLLED_BACK',
+  'DISCARDED',
+  'EXPIRED',
+] as const
+export type BatchStatus = (typeof BATCH_STATUSES)[number]
+
+export const PROPOSAL_STATUSES = [
+  'PENDING',
+  'APPROVED',
+  'REJECTED',
+  'APPLIED',
+  'FAILED',
+  'REVERTED',
+  'REVERT_CONFLICT',
+  'SKIPPED',
+] as const
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number]
+
+export const PROPOSAL_KINDS = [
+  'CREATE_TRANSACTION',
+  'CREATE_TRANSFER',
+  'UPDATE_TRANSACTION',
+  'DELETE_TRANSACTION',
+] as const
+export type ProposalKind = (typeof PROPOSAL_KINDS)[number]
+
+/** A movement as the proposal sees it (create payload, or the target before/after). */
+export interface ProposalMovement {
+  type: string | null
+  amount: number | null
+  category: string | null
+  description: string | null
+  accountId: string | null
+  toAccountId: string | null
+  /** `YYYY-MM-DD` (or ISO). */
+  transactionDate: string | null
+}
+
+/** The effect the backend computed (never the web). */
+export interface ProposalPreview {
+  accounts: {
+    id: string
+    name: string
+    balanceBefore: number
+    balanceAfter: number
+    delta: number
+    /** `false`: dated before the account's anchor, already inside its bank balance. */
+    movesBalance: boolean
+  }[]
+  budgets: {
+    periodLabel: string
+    category: string
+    limit: number
+    spent: number
+    spentAfter: number
+    overLimitAfter: boolean
+  }[]
+  /** Spanish only. */
+  warnings: string[]
+}
+
+export interface AssistantProposal {
+  id: string
+  seq: number
+  kind: ProposalKind
+  status: ProposalStatus
+  /** What the row will be: the create payload, or the target with its changes applied. */
+  movement: ProposalMovement
+  /** The target before the change (update/delete). */
+  before: ProposalMovement | null
+  /** Fields the update changes. */
+  changes: (keyof ProposalMovement)[]
+  preview: ProposalPreview | null
+  /** Why the model proposed it (Spanish). */
+  reason: string | null
+  /** The target changed since it was proposed: review it again. */
+  stale: boolean
+  /** HTTP status of the failure when applying it, if any. */
+  errorStatus: number | null
+}
+
+export interface AssistantBatchSummary {
+  id: string
+  status: BatchStatus
+  title: string
+  appliedAt: string | null
+  rolledBackAt: string | null
+  expiresAt: string
+  createdAt: string
+  counts: Partial<Record<ProposalStatus, number>> & { total: number }
+}
+
+export interface AssistantBatch extends AssistantBatchSummary {
+  proposals: AssistantProposal[]
+}
+
+export type ProposalDecision = 'APPROVED' | 'REJECTED'

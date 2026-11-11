@@ -1,6 +1,7 @@
 export * from './useAccounts'
 export * from './useAlerts'
 export * from './useAssistant'
+export * from './useAssistantBatches'
 export * from './useBudgetRules'
 export * from './useBudgets'
 export * from './useGoals'

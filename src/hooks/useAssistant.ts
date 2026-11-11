@@ -48,10 +48,13 @@ export function useSendAssistantMessage() {
       const id = conversationId ?? (await assistantRepository.createConversation()).id
       return assistantRepository.sendMessage(id, text, context)
     },
-    onSuccess: ({ budget }) =>
+    onSuccess: ({ budget, proposals }) => {
       queryClient.setQueryData<AssistantUsage>(queryKeys.assistant.usage, usage =>
         usage ? { ...usage, ...budget, monthCalls: usage.monthCalls + 1 } : usage,
-      ),
+      )
+      // New rows in the draft batch (it may already be on screen).
+      if (proposals) void queryClient.invalidateQueries({ queryKey: queryKeys.assistant.batches })
+    },
     // A cap or a model outage changes what usage says.
     onError: () => void queryClient.invalidateQueries({ queryKey: queryKeys.assistant.usage }),
   })

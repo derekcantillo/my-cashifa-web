@@ -15,6 +15,7 @@ import { dateKeyToDate, formatDayMonth } from '@/lib/format'
 import { useAssistantPanelStore, type AssistantMessage } from '@/store/assistantPanelStore'
 import type { AssistantUsage } from '@/types'
 
+import { BatchCard } from './BatchCard'
 import {
   chatErrorKind,
   endsConversation,
@@ -85,13 +86,14 @@ export function AssistantPanel() {
     send.mutate(
       { conversationId, text: question, context: { screen: screenOf(pathname), periodId } },
       {
-        onSuccess: ({ conversationId: id, reply }) => {
+        onSuccess: ({ conversationId: id, reply, proposals }) => {
           setConversationId(id)
           addMessage({
             role: 'assistant',
             text: reply.text,
             status: reply.status,
             unverifiedFigures: reply.unverifiedFigures,
+            batchId: proposals?.batchId,
           })
         },
         onError: error => {
@@ -271,6 +273,7 @@ function MessageItem({ message }: { message: AssistantMessage }) {
           </span>
         </p>
       )}
+      {message.batchId && <BatchCard batchId={message.batchId} compact />}
     </li>
   )
 }

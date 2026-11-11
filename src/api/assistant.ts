@@ -70,6 +70,7 @@ type RawUsage = AssistantUsage
 interface RawChatReply {
   conversationId: string
   reply: { text: string; status: string; unverifiedFigures: string[] }
+  proposals?: { batchId: string; created: number } | null
   usage: { budget: Omit<AssistantUsage, 'monthCalls' | 'llm'> }
 }
 
@@ -117,6 +118,8 @@ const httpAssistantRepository: AssistantRepository = {
         status: toReplyStatus(data.reply.status),
         unverifiedFigures: data.reply.unverifiedFigures,
       },
+      // Phase 1 backends don't send it.
+      proposals: data.proposals ?? null,
       budget: data.usage.budget,
     }
   },

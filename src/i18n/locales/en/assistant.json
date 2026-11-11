@@ -76,5 +76,84 @@
       "off": "CashifAI isn't set up on the server.",
       "fake": "Test mode: simulated answers, no cost."
     }
+  },
+  "batch": {
+    "counts_one": "{{count}} proposal · {{approved}} approved",
+    "counts_other": "{{count}} proposals · {{approved}} approved",
+    "expires": "expires on {{date}}",
+    "status": {
+      "DRAFT": "Draft",
+      "IN_REVIEW": "In review",
+      "APPLYING": "Applying",
+      "APPLIED": "Applied",
+      "PARTIALLY_APPLIED": "Partly applied",
+      "FAILED": "Failed",
+      "ROLLING_BACK": "Undoing",
+      "ROLLED_BACK": "Undone",
+      "DISCARDED": "Discarded",
+      "EXPIRED": "Expired"
+    },
+    "proposalStatus": {
+      "PENDING": "Undecided",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "APPLIED": "Applied",
+      "FAILED": "Failed",
+      "REVERTED": "Undone",
+      "REVERT_CONFLICT": "Couldn't undo",
+      "SKIPPED": "Skipped"
+    },
+    "kinds": {
+      "CREATE_TRANSACTION": "New",
+      "CREATE_TRANSFER": "Transfer",
+      "UPDATE_TRANSACTION": "Change",
+      "DELETE_TRANSACTION": "Delete"
+    },
+    "fields": {
+      "account": "Account",
+      "amount": "Amount",
+      "category": "Category",
+      "date": "Date"
+    },
+    "unknownAccount": "Unknown account",
+    "approveRow": "Approve proposal {{seq}}",
+    "balance": "{{account}}: {{before}} → {{after}}",
+    "balanceAnchored": "{{account}}: doesn't move the balance (dated before the last adjustment)",
+    "budget": "{{category}} ({{period}}): {{spent}} of {{limit}}",
+    "overLimit": "goes over the limit",
+    "stale": "The movement changed after it was proposed: review it again.",
+    "rowFailed": "Couldn't be applied (code {{status}}).",
+    "approveAll": "Approve all",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "applyTitle_one": "Apply {{count}} movement?",
+    "applyTitle_other": "Apply {{count}} movements?",
+    "applyBody_one": "The approved proposal is written to your real data. The server requires today's backup before applying; afterwards you can undo the whole batch from Assistant.",
+    "applyBody_other": "The {{count}} approved proposals are written to your real data. The server requires today's backup before applying; afterwards you can undo the whole batch from Assistant.",
+    "confirmWord": "APPLY",
+    "confirmLabel": "Type {{word}} to confirm",
+    "applied": {
+      "ok": "Batch applied",
+      "partial": "The batch was partly applied: check the rows that failed"
+    },
+    "rollback": "Undo batch",
+    "rollbackTitle": "Undo the batch?",
+    "rollbackBody": "The applied movements are undone, newest first. If one changed afterwards, it stops there and marks it.",
+    "rolledBack": {
+      "ok": "Batch undone",
+      "partial": "Not everything could be undone: check the marked rows"
+    },
+    "errors": {
+      "backupMissing": "Today's backup is missing: run scripts/backup-now.sh (or wait for the backup service) and apply again.",
+      "stale": "Some movements changed after they were proposed. They're undecided again: review and approve them again.",
+      "expired": "This batch expired. Ask CashifAI for the proposals again.",
+      "busy": "The batch is already being processed. Wait a moment.",
+      "closed": "This batch can't be changed that way anymore (its status changed). It was refreshed.",
+      "nothingApproved": "There's no approved proposal to apply.",
+      "notFound": "This batch no longer exists.",
+      "rateLimit": "Too many actions in a row (10 a minute at most). Wait a minute and continue.",
+      "offline": "Can't reach the server. Try again.",
+      "unknown": "Something went wrong. Try again."
+    }
   }
 }

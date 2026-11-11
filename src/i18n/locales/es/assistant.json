@@ -76,5 +76,84 @@
       "off": "CashifAI no está configurado en el servidor.",
       "fake": "Modo de prueba: respuestas simuladas, sin costo."
     }
+  },
+  "batch": {
+    "counts_one": "{{count}} propuesta · {{approved}} aprobada(s)",
+    "counts_other": "{{count}} propuestas · {{approved}} aprobada(s)",
+    "expires": "vence el {{date}}",
+    "status": {
+      "DRAFT": "Borrador",
+      "IN_REVIEW": "En revisión",
+      "APPLYING": "Aplicando",
+      "APPLIED": "Aplicado",
+      "PARTIALLY_APPLIED": "Aplicado en parte",
+      "FAILED": "Falló",
+      "ROLLING_BACK": "Deshaciendo",
+      "ROLLED_BACK": "Deshecho",
+      "DISCARDED": "Descartado",
+      "EXPIRED": "Vencido"
+    },
+    "proposalStatus": {
+      "PENDING": "Sin decidir",
+      "APPROVED": "Aprobada",
+      "REJECTED": "Rechazada",
+      "APPLIED": "Aplicada",
+      "FAILED": "Falló",
+      "REVERTED": "Deshecha",
+      "REVERT_CONFLICT": "No se pudo deshacer",
+      "SKIPPED": "Omitida"
+    },
+    "kinds": {
+      "CREATE_TRANSACTION": "Nuevo",
+      "CREATE_TRANSFER": "Transferencia",
+      "UPDATE_TRANSACTION": "Cambio",
+      "DELETE_TRANSACTION": "Eliminar"
+    },
+    "fields": {
+      "account": "Cuenta",
+      "amount": "Monto",
+      "category": "Categoría",
+      "date": "Fecha"
+    },
+    "unknownAccount": "Cuenta desconocida",
+    "approveRow": "Aprobar la propuesta {{seq}}",
+    "balance": "{{account}}: {{before}} → {{after}}",
+    "balanceAnchored": "{{account}}: no mueve el saldo (es anterior al último ajuste)",
+    "budget": "{{category}} ({{period}}): {{spent}} de {{limit}}",
+    "overLimit": "se pasa del límite",
+    "stale": "El movimiento cambió después de proponerse: revísalo de nuevo.",
+    "rowFailed": "No se pudo aplicar (código {{status}}).",
+    "approveAll": "Aprobar todo",
+    "apply": "Aplicar",
+    "cancel": "Cancelar",
+    "applyTitle_one": "¿Aplicar {{count}} movimiento?",
+    "applyTitle_other": "¿Aplicar {{count}} movimientos?",
+    "applyBody_one": "Se registra la propuesta aprobada en tus datos reales. El servidor exige el respaldo de hoy antes de aplicar; después puedes deshacer el lote completo desde Asistente.",
+    "applyBody_other": "Se registran las {{count}} propuestas aprobadas en tus datos reales. El servidor exige el respaldo de hoy antes de aplicar; después puedes deshacer el lote completo desde Asistente.",
+    "confirmWord": "APLICAR",
+    "confirmLabel": "Escribe {{word}} para confirmar",
+    "applied": {
+      "ok": "Lote aplicado",
+      "partial": "El lote se aplicó en parte: revisa las filas que fallaron"
+    },
+    "rollback": "Deshacer lote",
+    "rollbackTitle": "¿Deshacer el lote?",
+    "rollbackBody": "Se deshacen los movimientos aplicados, del más nuevo al más viejo. Si alguno cambió después, se detiene ahí y te lo marca.",
+    "rolledBack": {
+      "ok": "Lote deshecho",
+      "partial": "No se pudo deshacer todo: revisa las filas marcadas"
+    },
+    "errors": {
+      "backupMissing": "Falta el respaldo de hoy: corre scripts/backup-now.sh (o espera al servicio de respaldo) y vuelve a aplicar.",
+      "stale": "Algunos movimientos cambiaron después de proponerse. Quedaron sin decidir: revísalos y vuelve a aprobarlos.",
+      "expired": "Este lote venció. Pídele las propuestas de nuevo a CashifAI.",
+      "busy": "El lote ya se está procesando. Espera un momento.",
+      "closed": "Este lote ya no se puede cambiar así (su estado cambió). Se actualizó con lo último.",
+      "nothingApproved": "No hay ninguna propuesta aprobada para aplicar.",
+      "notFound": "Este lote ya no existe.",
+      "rateLimit": "Demasiadas acciones seguidas (máximo 10 por minuto). Espera un minuto y sigue.",
+      "offline": "Sin conexión con el servidor. Vuelve a intentarlo.",
+      "unknown": "Algo salió mal. Vuelve a intentarlo."
+    }
   }
 }
